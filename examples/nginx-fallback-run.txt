@@ -3,9 +3,11 @@
 [livecve] CVEs: running trivy image nginx:1.21.0
 [livecve] CVEs: 394 package findings
 [livecve] eBPF unavailable: FALLBACK to /proc/<pid>/maps sampling
-[livecve] target livecve-target-4dd1d42b started (pid 41998, cgroup id 19292)
-[livecve] workload: docker run --rm --network container:0b34131db1d0f10415674a87106bea166d2f4e3fa454764f46887e110f0fd837 busybox:latest sh -c "for i in \$(seq 1 200); do wget -q -O /dev/null http://127.0.0.1/; wget -q -O /dev/null http://127.0.0.1/missing 2>/dev/null; done"
-[livecve] runtime: 2160 events kept (1 execs, 0 opened paths, 11 executable mappings)
+[livecve] target livecve-target-c4997959 started (pid 30270, cgroup id 22043)
+[livecve] workload: docker run --rm --network container:9a5d4bc8b722c6aeee03f4bcafecb8514c9d8bf76e499feac83d3a51bdbdd05c -v /home/op2rfrc8/LiveCVE/demo/workloads:/w:ro busybox:latest sh /w/http-loop.sh 200 http://127.0.0.1 / /missing
+[workload] 200 x GET / -> 200
+[workload] 200 x GET /missing -> 404
+[livecve] runtime: 1993 events kept (1 execs, 0 opened paths, 11 executable mappings)
 
 LiveCVE 0.1.0  runtime CVE ranking
 

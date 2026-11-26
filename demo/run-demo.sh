@@ -26,20 +26,36 @@ docker pull -q nginx:1.21.0
 docker pull -q redis:6.2.0
 docker pull -q busybox:latest
 
-HTTP_NGINX='docker run --rm --network container:{cid} busybox:latest sh -c "for i in \$(seq 1 200); do wget -q -O /dev/null http://127.0.0.1/; wget -q -O /dev/null http://127.0.0.1/missing 2>/dev/null; done"'
-REDIS_BENCH='docker run --rm --network container:{cid} redis:6.2.0 redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop 2>&1 | tr "\r" "\n" | grep "requests per second"'
-HTTP_PYAPP='docker run --rm --network container:{cid} busybox:latest sh -c "for i in \$(seq 1 100); do wget -q -O /dev/null http://127.0.0.1:8000/health; wget -q -O /dev/null http://127.0.0.1:8000/parse; done"'
+# The HTTP clients run demo/workloads/http-loop.sh inside busybox. Keeping the loop in a
+# script file avoids nested shell quoting, and the script prints the status codes it got,
+# so the run log proves the traffic reached the target.
+WL="$ROOT/demo/workloads"
+HTTP_NGINX="docker run --rm --network container:{cid} -v $WL:/w:ro busybox:latest sh /w/http-loop.sh 200 http://127.0.0.1 / /missing"
+REDIS_BENCH='docker run --rm --network container:{cid} redis:6.2.0 redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop 2>&1 | tr "\r" "\n" | grep "requests per second" | sed "s/^/[workload] /"'
+HTTP_PYAPP="docker run --rm --network container:{cid} -v $WL:/w:ro busybox:latest sh /w/http-loop.sh 100 http://127.0.0.1:8000 /health /parse"
 
 run() {  # name image mode workload label
   echo "=== $1: $2 ($3) ==="
-  $LC scan "$2" --mode "$3" --duration 45 --top 15 --no-color \
-    --workload "$4" --label "$5" --out "$EX/$1" | tee "$EX/$1-run.txt"
+  local args=(scan "$2" --mode "$3" --duration 45 --top 15 --workload "$4" --label "$5" --out "$EX/$1")
+  if [[ "${DEMO_COLOR:-0}" == 1 ]]; then
+    # On-screen runs: keep colors in the terminal and save a plain copy of the same output.
+    SHELL=/bin/bash script -qefc "$(printf '%q ' "$LC" "${args[@]}")" /dev/null | tee "$EX/$1-run.raw"
+    sed 's/\x1b\[[0-9;]*m//g; s/\r$//' "$EX/$1-run.raw" > "$EX/$1-run.txt"
+    rm -f "$EX/$1-run.raw"
+  else
+    $LC "${args[@]}" --no-color | tee "$EX/$1-run.txt"
+  fi
 }
 
-run nginx   nginx:1.21.0           ebpf     "$HTTP_NGINX"  "busybox wget: 200 x GET / and 200 x GET /missing"
-run redis   redis:6.2.0            ebpf     "$REDIS_BENCH" "redis-benchmark: 5000 x SET, GET, INCR, LPUSH, LPOP"
-run pyapp   livecve-demo-pyapp:old ebpf     "$HTTP_PYAPP"  "busybox wget: 100 x GET /health and 100 x GET /parse"
-run nginx-fallback nginx:1.21.0    procmaps "$HTTP_NGINX"  "busybox wget: 200 x GET / and 200 x GET /missing"
+# Optional arguments pick runs: ./demo/run-demo.sh nginx redis
+want() { [[ ${#ONLY[@]} -eq 0 ]] || [[ " ${ONLY[*]} " == *" $1 "* ]]; }
+ONLY=("$@")
+want nginx          && run nginx          nginx:1.21.0           ebpf     "$HTTP_NGINX"  "busybox wget: 200 x GET / and 200 x GET /missing"
+want redis          && run redis          redis:6.2.0            ebpf     "$REDIS_BENCH" "redis-benchmark: 5000 x SET, GET, INCR, LPUSH, LPOP"
+want pyapp          && run pyapp          livecve-demo-pyapp:old ebpf     "$HTTP_PYAPP"  "busybox wget: 100 x GET /health and 100 x GET /parse"
+want nginx-fallback && run nginx-fallback nginx:1.21.0           procmaps "$HTTP_NGINX"  "busybox wget: 200 x GET / and 200 x GET /missing"
+
+if [[ ${#ONLY[@]} -gt 0 ]]; then exit 0; fi
 
 echo "=== Unit tests ==="
 .venv/bin/pytest -q

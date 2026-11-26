@@ -1,6 +1,6 @@
 {
  "mode": "procmaps",
- "cgroup": 19292,
+ "cgroup": 22043,
  "execs": [
   [
    "/usr/sbin/nginx",
@@ -25,6 +25,6 @@
  "notes": [
   "procmaps fallback: sampled once per interval; short-lived processes and libraries unloaded between samples are not seen"
  ],
- "raw_events": 2160,
+ "raw_events": 1993,
  "watched": 45
 }

@@ -3,8 +3,10 @@
 [livecve] CVEs: running trivy image livecve-demo-pyapp:old
 [livecve] CVEs: 690 package findings
 [livecve] attaching eBPF tracer (bpftrace)
-[livecve] target livecve-target-704efb0d started (pid 40671, cgroup id 19046)
-[livecve] workload: docker run --rm --network container:7e5cea2f39d5f5ee99bdde04cfe88884c2eed102de02a11ee6e543a1c08452a0 busybox:latest sh -c "for i in \$(seq 1 100); do wget -q -O /dev/null http://127.0.0.1:8000/health; wget -q -O /dev/null http://127.0.0.1:8000/parse; done"
+[livecve] target livecve-target-229723a4 started (pid 37821, cgroup id 24056)
+[livecve] workload: docker run --rm --network container:6727762ad8253d25836f33e2e490f871920007091c67aeaac10c00821daef5a1 -v /home/op2rfrc8/LiveCVE/demo/workloads:/w:ro busybox:latest sh /w/http-loop.sh 100 http://127.0.0.1:8000 /health /parse
+[workload] 100 x GET /health -> 200
+[workload] 100 x GET /parse -> 200
 [livecve] runtime: 504 events kept (1 execs, 417 opened paths, 42 executable mappings)
 
 LiveCVE 0.1.0  runtime CVE ranking

@@ -1,19 +1,15 @@
-=== LiveCVE version ===
-livecve 0.1.0
-=== Images ===
-sha256:248c7c9a1bb66c22bcd6b676f3063a724ea2ad38f86bc4ce5abec4eb580cfd71
-sha256:d37e47cbefcf1ccdd2bb3d8dafcb19a9209b809bb38f7a7bea238929fd5f1686
-docker.io/library/nginx:1.21.0
-docker.io/library/redis:6.2.0
-docker.io/library/busybox:latest
+# LiveCVE demo, recorded on screen in the Kali VM on November 26, 2026. One terminal run per image: ./demo/run-demo.sh RUN
+
 === nginx: nginx:1.21.0 (ebpf) ===
 [livecve] inventory: exporting nginx:1.21.0 filesystem
 [livecve] inventory: 135 packages with file lists
 [livecve] CVEs: running trivy image nginx:1.21.0
 [livecve] CVEs: 394 package findings
 [livecve] attaching eBPF tracer (bpftrace)
-[livecve] target livecve-target-8bcb26c1 started (pid 37995, cgroup id 18390)
-[livecve] workload: docker run --rm --network container:c4971277e71f90b051bc79f0bc5b88f54352c403687699dc78b9d39d0b0ef7b0 busybox:latest sh -c "for i in \$(seq 1 200); do wget -q -O /dev/null http://127.0.0.1/; wget -q -O /dev/null http://127.0.0.1/missing 2>/dev/null; done"
+[livecve] target livecve-target-f9aa0ba4 started (pid 34173, cgroup id 23014)
+[livecve] workload: docker run --rm --network container:0e2faff80348b68d099c63d68bb56e038f2207ce32ad5c5958ef829457c775ad -v /home/op2rfrc8/LiveCVE/demo/workloads:/w:ro busybox:latest sh /w/http-loop.sh 200 http://127.0.0.1 / /missing
+[workload] 200 x GET / -> 200
+[workload] 200 x GET /missing -> 404
 [livecve] runtime: 493 events kept (15 execs, 69 opened paths, 26 executable mappings)
 
 LiveCVE 0.1.0  runtime CVE ranking
@@ -61,20 +57,21 @@ Limits
   Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
 
 Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/nginx
+
 === redis: redis:6.2.0 (ebpf) ===
 [livecve] inventory: exporting redis:6.2.0 filesystem
 [livecve] inventory: 86 packages with file lists
 [livecve] CVEs: running trivy image redis:6.2.0
 [livecve] CVEs: 341 package findings
 [livecve] attaching eBPF tracer (bpftrace)
-[livecve] target livecve-target-c1b39ef0 started (pid 39568, cgroup id 18800)
-[livecve] workload: docker run --rm --network container:3adc19f2498b6a04a6476e229bc80f8b1c18860b1e4f9643e53ca29ee4917515 redis:6.2.0 redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop 2>&1 | tr "\r" "\n" | grep "requests per second"
-SET: 9784.74 requests per second, p50=2.375 msec
-GET: 9469.70 requests per second, p50=2.503 msec
-INCR: 9541.99 requests per second, p50=2.631 msec
-LPUSH: 9451.80 requests per second, p50=2.695 msec
-LPOP: 10416.67 requests per second, p50=2.783 msec
-[livecve] runtime: 612 events kept (5 execs, 53 opened paths, 16 executable mappings)
+[livecve] target livecve-target-a3472069 started (pid 25224, cgroup id 19959)
+[livecve] workload: docker run --rm --network container:a9f2102f1fb5d544bf041a950f958c135699067c3b70fc2685436d61f2572fd8 redis:6.2.0 redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop 2>&1 | tr "\r" "\n" | grep "requests per second" | sed "s/^/[workload] /"
+[workload] SET: 10373.44 requests per second, p50=2.423 msec
+[workload] GET: 8802.82 requests per second, p50=2.647 msec
+[workload] INCR: 9881.42 requests per second, p50=2.455 msec
+[workload] LPUSH: 9633.91 requests per second, p50=2.535 msec
+[workload] LPOP: 9363.30 requests per second, p50=2.695 msec
+[livecve] runtime: 614 events kept (5 execs, 53 opened paths, 16 executable mappings)
 
 LiveCVE 0.1.0  runtime CVE ranking
 
@@ -120,14 +117,17 @@ Limits
   Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
 
 Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/redis
+
 === pyapp: livecve-demo-pyapp:old (ebpf) ===
 [livecve] inventory: exporting livecve-demo-pyapp:old filesystem
 [livecve] inventory: 124 packages with file lists
 [livecve] CVEs: running trivy image livecve-demo-pyapp:old
 [livecve] CVEs: 690 package findings
 [livecve] attaching eBPF tracer (bpftrace)
-[livecve] target livecve-target-704efb0d started (pid 40671, cgroup id 19046)
-[livecve] workload: docker run --rm --network container:7e5cea2f39d5f5ee99bdde04cfe88884c2eed102de02a11ee6e543a1c08452a0 busybox:latest sh -c "for i in \$(seq 1 100); do wget -q -O /dev/null http://127.0.0.1:8000/health; wget -q -O /dev/null http://127.0.0.1:8000/parse; done"
+[livecve] target livecve-target-229723a4 started (pid 37821, cgroup id 24056)
+[livecve] workload: docker run --rm --network container:6727762ad8253d25836f33e2e490f871920007091c67aeaac10c00821daef5a1 -v /home/op2rfrc8/LiveCVE/demo/workloads:/w:ro busybox:latest sh /w/http-loop.sh 100 http://127.0.0.1:8000 /health /parse
+[workload] 100 x GET /health -> 200
+[workload] 100 x GET /parse -> 200
 [livecve] runtime: 504 events kept (1 execs, 417 opened paths, 42 executable mappings)
 
 LiveCVE 0.1.0  runtime CVE ranking
@@ -181,15 +181,18 @@ Limits
   Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
 
 Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/pyapp
+
 === nginx-fallback: nginx:1.21.0 (procmaps) ===
 [livecve] inventory: exporting nginx:1.21.0 filesystem
 [livecve] inventory: 135 packages with file lists
 [livecve] CVEs: running trivy image nginx:1.21.0
 [livecve] CVEs: 394 package findings
 [livecve] eBPF unavailable: FALLBACK to /proc/<pid>/maps sampling
-[livecve] target livecve-target-4dd1d42b started (pid 41998, cgroup id 19292)
-[livecve] workload: docker run --rm --network container:0b34131db1d0f10415674a87106bea166d2f4e3fa454764f46887e110f0fd837 busybox:latest sh -c "for i in \$(seq 1 200); do wget -q -O /dev/null http://127.0.0.1/; wget -q -O /dev/null http://127.0.0.1/missing 2>/dev/null; done"
-[livecve] runtime: 2160 events kept (1 execs, 0 opened paths, 11 executable mappings)
+[livecve] target livecve-target-c4997959 started (pid 30270, cgroup id 22043)
+[livecve] workload: docker run --rm --network container:9a5d4bc8b722c6aeee03f4bcafecb8514c9d8bf76e499feac83d3a51bdbdd05c -v /home/op2rfrc8/LiveCVE/demo/workloads:/w:ro busybox:latest sh /w/http-loop.sh 200 http://127.0.0.1 / /missing
+[workload] 200 x GET / -> 200
+[workload] 200 x GET /missing -> 404
+[livecve] runtime: 1993 events kept (1 execs, 0 opened paths, 11 executable mappings)
 
 LiveCVE 0.1.0  runtime CVE ranking
 
@@ -234,18 +237,3 @@ Limits
   Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
 
 Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/nginx-fallback
-=== Unit tests ===
-......................                                                   [100%]
-22 passed in 1.13s
-=== Demo complete ===
-total 44
-drwxrwxr-x 6 op2rfrc8 op2rfrc8 4096 Nov 26 17:09 .
-drwxrwxr-x 9 op2rfrc8 op2rfrc8 4096 Nov 26 17:10 ..
-drwxrwxr-x 2 op2rfrc8 op2rfrc8 4096 Nov 26 17:06 nginx
-drwxrwxr-x 2 op2rfrc8 op2rfrc8 4096 Nov 26 17:10 nginx-fallback
--rw-rw-r-- 1 op2rfrc8 op2rfrc8 3600 Nov 26 17:10 nginx-fallback-run.txt
--rw-rw-r-- 1 op2rfrc8 op2rfrc8 3647 Nov 26 17:06 nginx-run.txt
-drwxrwxr-x 2 op2rfrc8 op2rfrc8 4096 Nov 26 17:09 pyapp
--rw-rw-r-- 1 op2rfrc8 op2rfrc8 4389 Nov 26 17:09 pyapp-run.txt
-drwxrwxr-x 2 op2rfrc8 op2rfrc8 4096 Nov 26 17:08 redis
--rw-rw-r-- 1 op2rfrc8 op2rfrc8 3834 Nov 26 17:08 redis-run.txt

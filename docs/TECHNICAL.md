@@ -145,7 +145,10 @@ Relative paths in `openat` (opened against a directory handle) cannot be resolve
 ## 9. Reproducing the demo
 
 ```bash
-./demo/run-demo.sh
+./demo/run-demo.sh              # all four scans, then the unit tests
+./demo/run-demo.sh nginx pyapp  # only the named scans
 ```
+
+The HTTP workloads run [demo/workloads/http-loop.sh](../demo/workloads/http-loop.sh) inside `busybox`, which shares the target's network. Keeping the loop in a script file avoids nested shell quoting. The script prints how many requests got each status code, so every run log shows that the traffic reached the target.
 
 It builds `livecve-tracer:local` and `livecve-demo-pyapp:old`, pulls `nginx:1.21.0`, `redis:6.2.0` and `busybox:latest`, runs four scans, and runs the tests. See [DEMO-REPORT.md](DEMO-REPORT.md) for results.

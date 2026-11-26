@@ -33,11 +33,13 @@ The app has two endpoints. `/health` returns a JSON status. `/parse` uses `reque
 
 **Workloads.** Each client runs in its own container that shares the target's network, so the client's own activity is never counted as the target's.
 
-| Run | Workload (exact client command) | Traffic |
-| --- | --- | --- |
-| nginx | `busybox wget` loop on `http://127.0.0.1/` and `/missing` | 200 x `GET /` and 200 x `GET /missing` |
-| redis | `redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop` | 5000 requests each of SET, GET, INCR, LPUSH, LPOP |
-| pyapp | `busybox wget` loop on `:8000/health` and `:8000/parse` | 100 x `GET /health` and 100 x `GET /parse` |
+| Run | Workload (exact client command) | Traffic | Proof it reached the target (from the run log) |
+| --- | --- | --- | --- |
+| nginx | `sh /w/http-loop.sh 200 http://127.0.0.1 / /missing` in `busybox` | 200 x `GET /` and 200 x `GET /missing` | 200 x HTTP 200 and 200 x HTTP 404 |
+| redis | `redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop` in `redis:6.2.0` | 5000 requests each of SET, GET, INCR, LPUSH, LPOP | 8,803 to 10,373 requests per second for each command |
+| pyapp | `sh /w/http-loop.sh 100 http://127.0.0.1:8000 /health /parse` in `busybox` | 100 x `GET /health` and 100 x `GET /parse` | 100 x HTTP 200 on each path |
+
+The HTTP client is [demo/workloads/http-loop.sh](../demo/workloads/http-loop.sh), mounted read-only at `/w`. It counts the status code of every request, so the log shows whether the traffic really arrived. The fallback run used the same nginx workload and got the same 200 and 404 counts.
 
 **Scan command** (from [demo/run-demo.sh](../demo/run-demo.sh); same for every run):
 
@@ -73,6 +75,8 @@ Each run followed the same five steps:
 
 ## 4. Results
 
+Every figure below is a real screen capture of the Kali VM desktop, taken while the run was on screen. The raw text of each run is in [examples/](../examples).
+
 **Summary across all runs** (unique CVEs)
 
 | Run | Collector | CVEs | EXECUTED | LOADED | DORMANT | Critical or high: total / executed or loaded |
@@ -85,7 +89,7 @@ Each run followed the same five steps:
 ### nginx:1.21.0
 
 <p align="center"><img src="assets/screenshots/nginx.png" alt="nginx results" width="90%"></p>
-<p align="center"><b>Figure 2. nginx:1.21.0 under HTTP load, traced with eBPF</b></p>
+<p align="center"><b>Figure 2. nginx:1.21.0 under HTTP load, traced with eBPF (the [workload] lines at the top show the responses)</b></p>
 
 - **6 of the 76 packages with CVEs ran.** 2 were executed and 4 were loaded.
 - **EXECUTED:** `dpkg` and `coreutils`. The official entrypoint scripts call `dpkg-query`, `touch` and other tools at startup. So `CVE-2022-1664` (critical, dpkg) sits at the top of the list.
@@ -112,7 +116,7 @@ Each run followed the same five steps:
 - **DORMANT Python packages:** exactly the three the app never imports, plus pip tooling.
 
 <p align="center"><img src="assets/screenshots/pyapp-dormant.png" alt="dormant python packages" width="80%"></p>
-<p align="center"><b>Figure 5. Critical and high CVEs in packages the app installs but never imports</b></p>
+<p align="center"><b>Figure 5. CVE counts per Python package, counted from examples/pyapp/report.txt in the same terminal</b></p>
 
 | Package | Tag | CVEs | Critical | High |
 | --- | --- | ---: | ---: | ---: |

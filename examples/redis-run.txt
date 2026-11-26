@@ -3,14 +3,14 @@
 [livecve] CVEs: running trivy image redis:6.2.0
 [livecve] CVEs: 341 package findings
 [livecve] attaching eBPF tracer (bpftrace)
-[livecve] target livecve-target-c1b39ef0 started (pid 39568, cgroup id 18800)
-[livecve] workload: docker run --rm --network container:3adc19f2498b6a04a6476e229bc80f8b1c18860b1e4f9643e53ca29ee4917515 redis:6.2.0 redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop 2>&1 | tr "\r" "\n" | grep "requests per second"
-SET: 9784.74 requests per second, p50=2.375 msec
-GET: 9469.70 requests per second, p50=2.503 msec
-INCR: 9541.99 requests per second, p50=2.631 msec
-LPUSH: 9451.80 requests per second, p50=2.695 msec
-LPOP: 10416.67 requests per second, p50=2.783 msec
-[livecve] runtime: 612 events kept (5 execs, 53 opened paths, 16 executable mappings)
+[livecve] target livecve-target-a3472069 started (pid 25224, cgroup id 19959)
+[livecve] workload: docker run --rm --network container:a9f2102f1fb5d544bf041a950f958c135699067c3b70fc2685436d61f2572fd8 redis:6.2.0 redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop 2>&1 | tr "\r" "\n" | grep "requests per second" | sed "s/^/[workload] /"
+[workload] SET: 10373.44 requests per second, p50=2.423 msec
+[workload] GET: 8802.82 requests per second, p50=2.647 msec
+[workload] INCR: 9881.42 requests per second, p50=2.455 msec
+[workload] LPUSH: 9633.91 requests per second, p50=2.535 msec
+[workload] LPOP: 9363.30 requests per second, p50=2.695 msec
+[livecve] runtime: 614 events kept (5 execs, 53 opened paths, 16 executable mappings)
 
 LiveCVE 0.1.0  runtime CVE ranking
 

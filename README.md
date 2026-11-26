@@ -129,7 +129,7 @@ The workload is a shell command on the host. Run the client in its own container
 ```bash
 livecve scan nginx:1.21.0 --duration 45 --out out/nginx \
   --workload 'docker run --rm --network container:{cid} busybox:latest \
-    sh -c "for i in \$(seq 1 200); do wget -q -O /dev/null http://127.0.0.1/; done"' \
+    sh -c "seq 200 | while read i; do wget -q -O /dev/null http://127.0.0.1/; done"' \
   --label "200 x GET /"
 ```
 
@@ -225,7 +225,7 @@ Three old images, each watched for 45 seconds under real traffic on Kali Linux (
 | `livecve-demo-pyapp:old` | 415 | 0 | 138 | 277 |
 
 <p align="center"><img src="docs/assets/screenshots/nginx.png" alt="LiveCVE output for nginx:1.21.0" width="90%"></p>
-<p align="center"><b>Figure 2. LiveCVE output for nginx:1.21.0 under HTTP load</b></p>
+<p align="center"><b>Figure 2. LiveCVE on nginx:1.21.0 under HTTP load, captured from the Kali VM screen. The [workload] lines show 200 responses for / and 404 responses for /missing.</b></p>
 
 The redis EXECUTED count is almost all from `gosu`, a Go helper that runs for a moment at startup. The demo report explains this and every other result: [docs/DEMO-REPORT.md](docs/DEMO-REPORT.md).
 
@@ -237,7 +237,9 @@ Builds the tracer and demo images, then runs all four demo scans and the unit te
 ./demo/run-demo.sh
 ```
 
-Results land in `examples/`. Terminal screenshots are in `docs/assets/screenshots/`.
+To run only some scans, name them: `./demo/run-demo.sh nginx redis`. Set `DEMO_COLOR=1` to keep terminal colors while still saving a plain log.
+
+Results land in `examples/`. Each run log has `[workload]` lines with the HTTP status counts or redis-benchmark rates, which prove the traffic reached the container. The HTTP clients run [demo/workloads/http-loop.sh](demo/workloads/http-loop.sh). Screen captures from the Kali VM are in `docs/assets/screenshots/`.
 
 ### Known limits
 
