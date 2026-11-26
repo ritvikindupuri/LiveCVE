@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <path d="M128 14 L222 50 V124 C222 182 182 224 128 244 C74 224 34 182 34 124 V50 Z" fill="url(#g)"/>
+  <path d="M128 30 L208 61 V124 C208 172 175 208 128 226 C81 208 48 172 48 124 V61 Z" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.5"/>
+  <polyline points="56,132 92,132 108,96 128,170 146,112 160,132 200,132" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="200" cy="132" r="9" fill="#22C55E"/>
+</svg>

@@ -1,0 +1,368 @@
+LiveCVE 0.1.0  runtime CVE ranking
+
+Target
+  image:      redis:6.2.0
+  workload:   redis-benchmark: 5000 x SET, GET, INCR, LPUSH, LPOP
+  watched:    45s
+  collector:  eBPF (bpftrace: execve, openat, executable mmap)
+
+Summary
+  262 unique CVEs in 341 package findings
+  EXECUTED   150   a program from the vulnerable package was started
+  LOADED      45   code from the vulnerable package was loaded into a running process
+  DORMANT     67   installed, but nothing from the package ran while LiveCVE watched
+  Critical or high: 126 total, 94 executed or loaded
+
+Ranked findings (top 341 of 341)
+  TAG       SEVERITY  CVE                  PACKAGE                  INSTALLED              FIXED
+  EXECUTED  CRITICAL  CVE-2022-23806       stdlib                   v1.13.10               1.16.14, 1.17.7
+  EXECUTED  CRITICAL  CVE-2023-24538       stdlib                   v1.13.10               1.19.8, 1.20.3
+  EXECUTED  CRITICAL  CVE-2023-24540       stdlib                   v1.13.10               1.19.9, 1.20.4
+  EXECUTED  CRITICAL  CVE-2024-24790       stdlib                   v1.13.10               1.21.11, 1.22.4
+  EXECUTED  CRITICAL  CVE-2025-68121       stdlib                   v1.13.10               1.24.13, 1.25.7, 1.26.0-rc.3
+  EXECUTED  HIGH      CVE-2020-16845       stdlib                   v1.13.10               1.13.15, 1.14.7
+  EXECUTED  HIGH      CVE-2021-27918       stdlib                   v1.13.10               1.15.9, 1.16.1
+  EXECUTED  HIGH      CVE-2021-33195       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-33196       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-33198       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-39293       stdlib                   v1.13.10               1.16.8, 1.17.1
+  EXECUTED  HIGH      CVE-2021-41771       stdlib                   v1.13.10               1.16.10, 1.17.3
+  EXECUTED  HIGH      CVE-2021-41772       stdlib                   v1.13.10               1.16.10, 1.17.3
+  EXECUTED  HIGH      CVE-2021-44716       stdlib                   v1.13.10               1.16.12, 1.17.5
+  EXECUTED  HIGH      CVE-2022-23772       stdlib                   v1.13.10               1.16.14, 1.17.7
+  EXECUTED  HIGH      CVE-2022-24675       stdlib                   v1.13.10               1.17.9, 1.18.1
+  EXECUTED  HIGH      CVE-2022-24921       stdlib                   v1.13.10               1.16.15, 1.17.8
+  EXECUTED  HIGH      CVE-2022-27664       stdlib                   v1.13.10               1.18.6, 1.19.1
+  EXECUTED  HIGH      CVE-2022-28131       stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  HIGH      CVE-2022-28327       stdlib                   v1.13.10               1.17.9, 1.18.1
+  EXECUTED  HIGH      CVE-2022-2879        stdlib                   v1.13.10               1.18.7, 1.19.2
+  EXECUTED  HIGH      CVE-2022-2880        stdlib                   v1.13.10               1.18.7, 1.19.2
+  EXECUTED  HIGH      CVE-2022-29804       stdlib                   v1.13.10               1.17.11, 1.18.3
+  EXECUTED  HIGH      CVE-2022-30580       stdlib                   v1.13.10               1.17.11, 1.18.3
+  EXECUTED  HIGH      CVE-2022-30630       stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  HIGH      CVE-2022-30631       stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  HIGH      CVE-2022-30632       stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  HIGH      CVE-2022-30633       stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  HIGH      CVE-2022-30634       stdlib                   v1.13.10               1.17.11, 1.18.3
+  EXECUTED  HIGH      CVE-2022-30635       stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  HIGH      CVE-2022-32189       stdlib                   v1.13.10               1.17.13, 1.18.5
+  EXECUTED  HIGH      CVE-2022-41715       stdlib                   v1.13.10               1.18.7, 1.19.2
+  EXECUTED  HIGH      CVE-2022-41716       stdlib                   v1.13.10               1.18.8, 1.19.3
+  EXECUTED  HIGH      CVE-2022-41720       stdlib                   v1.13.10               1.18.9, 1.19.4
+  EXECUTED  HIGH      CVE-2022-41722       stdlib                   v1.13.10               1.19.6, 1.20.1
+  EXECUTED  HIGH      CVE-2022-41723       stdlib                   v1.13.10               1.19.6, 1.20.1
+  EXECUTED  HIGH      CVE-2022-41724       stdlib                   v1.13.10               1.19.6, 1.20.1
+  EXECUTED  HIGH      CVE-2022-41725       stdlib                   v1.13.10               1.19.6, 1.20.1
+  EXECUTED  HIGH      CVE-2023-24534       stdlib                   v1.13.10               1.19.8, 1.20.3
+  EXECUTED  HIGH      CVE-2023-24536       stdlib                   v1.13.10               1.19.8, 1.20.3
+  EXECUTED  HIGH      CVE-2023-24537       stdlib                   v1.13.10               1.19.8, 1.20.3
+  EXECUTED  HIGH      CVE-2023-24539       stdlib                   v1.13.10               1.19.9, 1.20.4
+  EXECUTED  HIGH      CVE-2023-29400       stdlib                   v1.13.10               1.19.9, 1.20.4
+  EXECUTED  HIGH      CVE-2023-29403       stdlib                   v1.13.10               1.19.10, 1.20.5
+  EXECUTED  HIGH      CVE-2023-39325       stdlib                   v1.13.10               1.20.10, 1.21.3
+  EXECUTED  HIGH      CVE-2023-45283       stdlib                   v1.13.10               1.20.11, 1.21.4, 1.20.12, 1.21.5
+  EXECUTED  HIGH      CVE-2023-45287       stdlib                   v1.13.10               1.20.0
+  EXECUTED  HIGH      CVE-2023-45288       stdlib                   v1.13.10               1.21.9, 1.22.2
+  EXECUTED  HIGH      CVE-2024-34156       stdlib                   v1.13.10               1.22.7, 1.23.1
+  EXECUTED  HIGH      CVE-2025-61726       stdlib                   v1.13.10               1.24.12, 1.25.6
+  EXECUTED  HIGH      CVE-2025-61729       stdlib                   v1.13.10               1.24.11, 1.25.5
+  EXECUTED  HIGH      CVE-2026-111943      stdlib                   v1.13.10               1.26.10, 1.27.3
+  EXECUTED  HIGH      CVE-2026-25679       stdlib                   v1.13.10               1.25.8, 1.26.1
+  EXECUTED  HIGH      CVE-2026-27145       stdlib                   v1.13.10               1.25.11, 1.26.4
+  EXECUTED  HIGH      CVE-2026-32280       stdlib                   v1.13.10               1.25.9, 1.26.2
+  EXECUTED  HIGH      CVE-2026-32281       stdlib                   v1.13.10               1.25.9, 1.26.2
+  EXECUTED  HIGH      CVE-2026-32283       stdlib                   v1.13.10               1.25.9, 1.26.2
+  EXECUTED  HIGH      CVE-2026-33811       stdlib                   v1.13.10               1.25.10, 1.26.3
+  EXECUTED  HIGH      CVE-2026-33814       stdlib                   v1.13.10               1.25.10, 1.26.3
+  EXECUTED  HIGH      CVE-2026-33818       stdlib                   v1.13.10               1.25.13, 1.26.6, 1.27.0-rc.3
+  EXECUTED  HIGH      CVE-2026-39820       stdlib                   v1.13.10               1.25.10, 1.26.3
+  EXECUTED  HIGH      CVE-2026-39821       stdlib                   v1.13.10               1.25.13, 1.26.6, 1.27.0-rc.3
+  EXECUTED  HIGH      CVE-2026-39822       stdlib                   v1.13.10               1.25.12, 1.26.5, 1.27.0-rc.2
+  EXECUTED  HIGH      CVE-2026-39836       stdlib                   v1.13.10               1.25.10, 1.26.3
+  EXECUTED  HIGH      CVE-2026-42499       stdlib                   v1.13.10               1.25.10, 1.26.3
+  EXECUTED  HIGH      CVE-2026-42504       stdlib                   v1.13.10               1.25.11, 1.26.4
+  EXECUTED  HIGH      CVE-2026-56853       stdlib                   v1.13.10               1.25.13, 1.26.6, 1.27.0-rc.3
+  EXECUTED  HIGH      CVE-2026-56858       stdlib                   v1.13.10               1.25.13, 1.26.6, 1.27.0-rc.3
+  EXECUTED  HIGH      CVE-2026-56859       stdlib                   v1.13.10               1.25.13, 1.26.6, 1.27.0-rc.3
+  EXECUTED  HIGH      CVE-2026-56860       stdlib                   v1.13.10               1.25.13, 1.26.6, 1.27.0-rc.3
+  EXECUTED  HIGH      CVE-2026-56862       stdlib                   v1.13.10               1.25.13, 1.26.6, 1.27.0-rc.3
+  EXECUTED  HIGH      CVE-2026-78667       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  HIGH      CVE-2026-78669       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  HIGH      CVE-2026-97031       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2020-14039       stdlib                   v1.13.10               1.13.13, 1.14.5
+  EXECUTED  MEDIUM    CVE-2020-15586       stdlib                   v1.13.10               1.13.13, 1.14.5
+  EXECUTED  MEDIUM    CVE-2020-24553       stdlib                   v1.13.10               1.14.8, 1.15.1
+  EXECUTED  MEDIUM    CVE-2021-3114        stdlib                   v1.13.10               1.14.14, 1.15.7
+  EXECUTED  MEDIUM    CVE-2021-31525       stdlib                   v1.13.10               1.15.12, 1.16.4
+  EXECUTED  MEDIUM    CVE-2021-33197       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  MEDIUM    CVE-2021-34558       stdlib                   v1.13.10               1.15.14, 1.16.6
+  EXECUTED  MEDIUM    CVE-2021-36221       stdlib                   v1.13.10               1.15.15, 1.16.7
+  EXECUTED  MEDIUM    CVE-2021-44717       stdlib                   v1.13.10               1.16.12, 1.17.5
+  EXECUTED  MEDIUM    CVE-2022-1705        stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  MEDIUM    CVE-2022-1962        stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  MEDIUM    CVE-2022-29526       stdlib                   v1.13.10               1.17.10, 1.18.2
+  EXECUTED  MEDIUM    CVE-2022-32148       stdlib                   v1.13.10               1.17.12, 1.18.4
+  EXECUTED  MEDIUM    CVE-2022-41717       stdlib                   v1.13.10               1.18.9, 1.19.4
+  EXECUTED  MEDIUM    CVE-2023-24532       stdlib                   v1.13.10               1.19.7, 1.20.2
+  EXECUTED  MEDIUM    CVE-2023-29406       stdlib                   v1.13.10               1.19.11, 1.20.6
+  EXECUTED  MEDIUM    CVE-2023-29409       stdlib                   v1.13.10               1.19.12, 1.20.7, 1.21.0-rc.4
+  EXECUTED  MEDIUM    CVE-2023-39318       stdlib                   v1.13.10               1.20.8, 1.21.1
+  EXECUTED  MEDIUM    CVE-2023-39319       stdlib                   v1.13.10               1.20.8, 1.21.1
+  EXECUTED  MEDIUM    CVE-2023-39326       stdlib                   v1.13.10               1.20.12, 1.21.5
+  EXECUTED  MEDIUM    CVE-2023-45284       stdlib                   v1.13.10               1.20.11, 1.21.4
+  EXECUTED  MEDIUM    CVE-2023-45289       stdlib                   v1.13.10               1.21.8, 1.22.1
+  EXECUTED  MEDIUM    CVE-2023-45290       stdlib                   v1.13.10               1.21.8, 1.22.1
+  EXECUTED  MEDIUM    CVE-2024-24783       stdlib                   v1.13.10               1.21.8, 1.22.1
+  EXECUTED  MEDIUM    CVE-2024-24784       stdlib                   v1.13.10               1.21.8, 1.22.1
+  EXECUTED  MEDIUM    CVE-2024-24785       stdlib                   v1.13.10               1.21.8, 1.22.1
+  EXECUTED  MEDIUM    CVE-2024-24789       stdlib                   v1.13.10               1.21.11, 1.22.4
+  EXECUTED  MEDIUM    CVE-2024-24791       stdlib                   v1.13.10               1.21.12, 1.22.5
+  EXECUTED  MEDIUM    CVE-2024-34155       stdlib                   v1.13.10               1.22.7, 1.23.1
+  EXECUTED  MEDIUM    CVE-2024-34158       stdlib                   v1.13.10               1.22.7, 1.23.1
+  EXECUTED  MEDIUM    CVE-2024-45336       stdlib                   v1.13.10               1.22.11, 1.23.5, 1.24.0-rc.2
+  EXECUTED  MEDIUM    CVE-2025-0913        stdlib                   v1.13.10               1.23.10, 1.24.4
+  EXECUTED  MEDIUM    CVE-2025-22866       stdlib                   v1.13.10               1.22.12, 1.23.6, 1.24.0-rc.3
+  EXECUTED  MEDIUM    CVE-2025-22870       stdlib                   v1.13.10               1.23.7, 1.24.1
+  EXECUTED  MEDIUM    CVE-2025-22871       stdlib                   v1.13.10               1.23.8, 1.24.2
+  EXECUTED  MEDIUM    CVE-2025-22873       stdlib                   v1.13.10               1.23.9, 1.24.3
+  EXECUTED  MEDIUM    CVE-2025-4673        stdlib                   v1.13.10               1.23.10, 1.24.4
+  EXECUTED  MEDIUM    CVE-2025-47906       stdlib                   v1.13.10               1.23.12, 1.24.6
+  EXECUTED  MEDIUM    CVE-2025-47907       stdlib                   v1.13.10               1.23.12, 1.24.6
+  EXECUTED  MEDIUM    CVE-2025-47912       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  MEDIUM    CVE-2025-58183       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  MEDIUM    CVE-2025-58185       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  MEDIUM    CVE-2025-58187       stdlib                   v1.13.10               1.24.9, 1.25.3
+  EXECUTED  MEDIUM    CVE-2025-58188       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  MEDIUM    CVE-2025-58189       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  MEDIUM    CVE-2025-61723       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  MEDIUM    CVE-2025-61724       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  MEDIUM    CVE-2025-61725       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  MEDIUM    CVE-2025-61727       stdlib                   v1.13.10               1.24.11, 1.25.5
+  EXECUTED  MEDIUM    CVE-2025-61728       stdlib                   v1.13.10               1.24.12, 1.25.6
+  EXECUTED  MEDIUM    CVE-2025-61730       stdlib                   v1.13.10               1.24.12, 1.25.6
+  EXECUTED  MEDIUM    CVE-2026-27142       stdlib                   v1.13.10               1.25.8, 1.26.1
+  EXECUTED  MEDIUM    CVE-2026-32282       stdlib                   v1.13.10               1.25.9, 1.26.2
+  EXECUTED  MEDIUM    CVE-2026-32288       stdlib                   v1.13.10               1.25.9, 1.26.2
+  EXECUTED  MEDIUM    CVE-2026-32289       stdlib                   v1.13.10               1.25.9, 1.26.2
+  EXECUTED  MEDIUM    CVE-2026-39823       stdlib                   v1.13.10               1.25.10, 1.26.3
+  EXECUTED  MEDIUM    CVE-2026-39825       stdlib                   v1.13.10               1.25.10, 1.26.3
+  EXECUTED  MEDIUM    CVE-2026-39826       stdlib                   v1.13.10               1.25.10, 1.26.3
+  EXECUTED  MEDIUM    CVE-2026-42505       stdlib                   v1.13.10               1.25.12, 1.26.5, 1.27.0-rc.2
+  EXECUTED  MEDIUM    CVE-2026-42507       stdlib                   v1.13.10               1.25.11, 1.26.4
+  EXECUTED  MEDIUM    CVE-2026-56866       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-78659       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-78660       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-78663       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-94439       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-94440       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-94448       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-97030       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-97032       stdlib                   v1.13.10               1.26.9, 1.27.2
+  EXECUTED  MEDIUM    CVE-2026-97054       stdlib                   v1.13.10               1.26.11, 1.27.4
+  EXECUTED  LOW       CVE-2016-2781        coreutils                8.30-3                 -
+  EXECUTED  LOW       CVE-2022-30629       stdlib                   v1.13.10               1.17.11, 1.18.3
+  EXECUTED  LOW       CVE-2024-45341       stdlib                   v1.13.10               1.22.11, 1.23.5, 1.24.0-rc.2
+  EXECUTED  LOW       CVE-2025-58186       stdlib                   v1.13.10               1.24.8, 1.25.2
+  EXECUTED  LOW       CVE-2026-27139       stdlib                   v1.13.10               1.25.8, 1.26.1
+  EXECUTED  LOW       CVE-2026-56857       stdlib                   v1.13.10               1.26.9, 1.27.2
+  LOADED    CRITICAL  CVE-2021-33574       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2021-35942       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2022-23218       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2022-23219       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2021-3711        libssl1.1                1.1.1d-0+deb10u5       1.1.1d-0+deb10u7
+  LOADED    HIGH      CVE-2020-1751        libc6                    2.28-10                -
+  LOADED    HIGH      CVE-2020-1752        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2020-6096        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2021-3326        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2021-3999        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2024-2961        libc6                    2.28-10                2.28-10+deb10u3
+  LOADED    HIGH      CVE-2024-33599       libc6                    2.28-10                2.28-10+deb10u4
+  LOADED    HIGH      CVE-2021-3712        libssl1.1                1.1.1d-0+deb10u5       1.1.1d-0+deb10u7
+  LOADED    HIGH      CVE-2022-0778        libssl1.1                1.1.1d-0+deb10u5       1.1.1d-0+deb10u8
+  LOADED    HIGH      CVE-2022-1292        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u2
+  LOADED    HIGH      CVE-2022-2068        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u3
+  LOADED    HIGH      CVE-2022-4450        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u4
+  LOADED    HIGH      CVE-2023-0215        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u4
+  LOADED    HIGH      CVE-2023-0286        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u4
+  LOADED    HIGH      CVE-2023-0464        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u5
+  LOADED    MEDIUM    CVE-2016-10228       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    MEDIUM    CVE-2019-25013       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    MEDIUM    CVE-2020-10029       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    MEDIUM    CVE-2020-27618       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    MEDIUM    CVE-2023-4806        libc6                    2.28-10                -
+  LOADED    MEDIUM    CVE-2023-4813        libc6                    2.28-10                -
+  LOADED    MEDIUM    CVE-2024-33600       libc6                    2.28-10                2.28-10+deb10u4
+  LOADED    MEDIUM    CVE-2020-14155       libpcre3                 2:8.39-12              -
+  LOADED    MEDIUM    CVE-2021-3449        libssl1.1                1.1.1d-0+deb10u5       1.1.1d-0+deb10u6
+  LOADED    MEDIUM    CVE-2021-4160        libssl1.1                1.1.1d-0+deb10u5       1.1.1d-0+deb10u8
+  LOADED    MEDIUM    CVE-2022-2097        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u4
+  LOADED    MEDIUM    CVE-2022-4304        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u4
+  LOADED    MEDIUM    CVE-2023-0465        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u5
+  LOADED    MEDIUM    CVE-2023-0466        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u5
+  LOADED    MEDIUM    CVE-2023-2650        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u5
+  LOADED    MEDIUM    CVE-2023-3446        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u6
+  LOADED    MEDIUM    CVE-2023-3817        libssl1.1                1.1.1d-0+deb10u5       1.1.1n-0+deb10u6
+  LOADED    MEDIUM    CVE-2023-5678        libssl1.1                1.1.1d-0+deb10u5       -
+  LOADED    MEDIUM    CVE-2024-0727        libssl1.1                1.1.1d-0+deb10u5       -
+  LOADED    LOW       CVE-2019-19126       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    LOW       CVE-2021-27645       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    LOW       CVE-2024-33601       libc6                    2.28-10                2.28-10+deb10u4
+  LOADED    LOW       CVE-2024-33602       libc6                    2.28-10                2.28-10+deb10u4
+  LOADED    LOW       CVE-2024-2511        libssl1.1                1.1.1d-0+deb10u5       -
+  LOADED    LOW       CVE-2024-4741        libssl1.1                1.1.1d-0+deb10u5       -
+  DORMANT   CRITICAL  CVE-2022-1664        dpkg                     1.19.7                 1.19.8
+  DORMANT   CRITICAL  CVE-2021-33574       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   CRITICAL  CVE-2021-35942       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   CRITICAL  CVE-2022-23218       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   CRITICAL  CVE-2022-23219       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   CRITICAL  CVE-2019-8457        libdb5.3                 5.3.28+dfsg1-0.5       -
+  DORMANT   CRITICAL  CVE-2021-20231       libgnutls30              3.6.7-4+deb10u6        3.6.7-4+deb10u7
+  DORMANT   CRITICAL  CVE-2021-20232       libgnutls30              3.6.7-4+deb10u6        3.6.7-4+deb10u7
+  DORMANT   CRITICAL  CVE-2021-3520        liblz4-1                 1.8.3-1                1.8.3-1+deb10u1
+  DORMANT   CRITICAL  CVE-2021-46848       libtasn1-6               4.13-3                 4.13-3+deb10u1
+  DORMANT   CRITICAL  CVE-2022-37434       zlib1g                   1:1.2.11.dfsg-1        1:1.2.11.dfsg-1+deb10u2
+  DORMANT   CRITICAL  CVE-2023-45853       zlib1g                   1:1.2.11.dfsg-1        -
+  DORMANT   HIGH      CVE-2022-1304        e2fsprogs                1.44.5-1+deb10u3       -
+  DORMANT   HIGH      CVE-2018-12886       gcc-8-base               8.3.0-6                -
+  DORMANT   HIGH      CVE-2019-15847       gcc-8-base               8.3.0-6                -
+  DORMANT   HIGH      CVE-2022-1271        gzip                     1.9-3                  1.9-3+deb10u1
+  DORMANT   HIGH      CVE-2020-1751        libc-bin                 2.28-10                -
+  DORMANT   HIGH      CVE-2020-1752        libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   HIGH      CVE-2020-6096        libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   HIGH      CVE-2021-3326        libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   HIGH      CVE-2021-3999        libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   HIGH      CVE-2024-2961        libc-bin                 2.28-10                2.28-10+deb10u3
+  DORMANT   HIGH      CVE-2024-33599       libc-bin                 2.28-10                2.28-10+deb10u4
+  DORMANT   HIGH      CVE-2022-1304        libcom-err2              1.44.5-1+deb10u3       -
+  DORMANT   HIGH      CVE-2022-1304        libext2fs2               1.44.5-1+deb10u3       -
+  DORMANT   HIGH      CVE-2018-12886       libgcc1                  1:8.3.0-6              -
+  DORMANT   HIGH      CVE-2019-15847       libgcc1                  1:8.3.0-6              -
+  DORMANT   HIGH      CVE-2021-33560       libgcrypt20              1.8.4-5                -
+  DORMANT   HIGH      CVE-2021-43618       libgmp10                 2:6.1.2+dfsg-4         2:6.1.2+dfsg-4+deb10u1
+  DORMANT   HIGH      CVE-2020-24659       libgnutls30              3.6.7-4+deb10u6        3.6.7-4+deb10u7
+  DORMANT   HIGH      CVE-2022-2509        libgnutls30              3.6.7-4+deb10u6        3.6.7-4+deb10u9
+  DORMANT   HIGH      CVE-2023-0361        libgnutls30              3.6.7-4+deb10u6        3.6.7-4+deb10u10
+  DORMANT   HIGH      CVE-2024-0553        libgnutls30              3.6.7-4+deb10u6        3.6.7-4+deb10u12
+  DORMANT   HIGH      CVE-2021-20305       libhogweed4              3.4.1-1                3.4.1-1+deb10u1
+  DORMANT   HIGH      CVE-2021-3580        libhogweed4              3.4.1-1                3.4.1-1+deb10u1
+  DORMANT   HIGH      CVE-2019-12290       libidn2-0                2.0.5-1+deb10u1        -
+  DORMANT   HIGH      CVE-2022-1271        liblzma5                 5.2.4-1                5.2.4-1+deb10u1
+  DORMANT   HIGH      CVE-2021-39537       libncursesw6             6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u5
+  DORMANT   HIGH      CVE-2022-29458       libncursesw6             6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u3
+  DORMANT   HIGH      CVE-2023-29491       libncursesw6             6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u5
+  DORMANT   HIGH      CVE-2021-20305       libnettle6               3.4.1-1                3.4.1-1+deb10u1
+  DORMANT   HIGH      CVE-2021-3580        libnettle6               3.4.1-1                3.4.1-1+deb10u1
+  DORMANT   HIGH      CVE-2022-1304        libss2                   1.44.5-1+deb10u3       -
+  DORMANT   HIGH      CVE-2018-12886       libstdc++6               8.3.0-6                -
+  DORMANT   HIGH      CVE-2019-15847       libstdc++6               8.3.0-6                -
+  DORMANT   HIGH      CVE-2019-3843        libsystemd0              241-7~deb10u6          -
+  DORMANT   HIGH      CVE-2019-3844        libsystemd0              241-7~deb10u6          -
+  DORMANT   HIGH      CVE-2023-26604       libsystemd0              241-7~deb10u6          241-7~deb10u9
+  DORMANT   HIGH      CVE-2023-50387       libsystemd0              241-7~deb10u6          -
+  DORMANT   HIGH      CVE-2023-50868       libsystemd0              241-7~deb10u6          -
+  DORMANT   HIGH      CVE-2021-39537       libtinfo6                6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u5
+  DORMANT   HIGH      CVE-2022-29458       libtinfo6                6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u3
+  DORMANT   HIGH      CVE-2023-29491       libtinfo6                6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u5
+  DORMANT   HIGH      CVE-2019-3843        libudev1                 241-7~deb10u6          -
+  DORMANT   HIGH      CVE-2019-3844        libudev1                 241-7~deb10u6          -
+  DORMANT   HIGH      CVE-2023-26604       libudev1                 241-7~deb10u6          241-7~deb10u9
+  DORMANT   HIGH      CVE-2023-50387       libudev1                 241-7~deb10u6          -
+  DORMANT   HIGH      CVE-2023-50868       libudev1                 241-7~deb10u6          -
+  DORMANT   HIGH      CVE-2021-39537       ncurses-base             6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u5
+  DORMANT   HIGH      CVE-2022-29458       ncurses-base             6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u3
+  DORMANT   HIGH      CVE-2023-29491       ncurses-base             6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u5
+  DORMANT   HIGH      CVE-2021-39537       ncurses-bin              6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u5
+  DORMANT   HIGH      CVE-2022-29458       ncurses-bin              6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u3
+  DORMANT   HIGH      CVE-2023-29491       ncurses-bin              6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u5
+  DORMANT   HIGH      CVE-2020-16156       perl-base                5.28.1-6+deb10u1       -
+  DORMANT   HIGH      CVE-2023-31484       perl-base                5.28.1-6+deb10u1       -
+  DORMANT   HIGH      CVE-2018-25032       zlib1g                   1:1.2.11.dfsg-1        1:1.2.11.dfsg-1+deb10u1
+  DORMANT   MEDIUM    CVE-2021-37600       bsdutils                 1:2.33.1-0.1           2.33.1-0.1+deb10u1
+  DORMANT   MEDIUM    CVE-2021-37600       fdisk                    2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   MEDIUM    CVE-2022-34903       gpgv                     2.2.12-1+deb10u1       2.2.12-1+deb10u2
+  DORMANT   MEDIUM    CVE-2021-37600       libblkid1                2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   MEDIUM    CVE-2016-10228       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   MEDIUM    CVE-2019-25013       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   MEDIUM    CVE-2020-10029       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   MEDIUM    CVE-2020-27618       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   MEDIUM    CVE-2023-4806        libc-bin                 2.28-10                -
+  DORMANT   MEDIUM    CVE-2023-4813        libc-bin                 2.28-10                -
+  DORMANT   MEDIUM    CVE-2024-33600       libc-bin                 2.28-10                2.28-10+deb10u4
+  DORMANT   MEDIUM    CVE-2021-37600       libfdisk1                2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   MEDIUM    CVE-2019-13627       libgcrypt20              1.8.4-5                -
+  DORMANT   MEDIUM    CVE-2021-40528       libgcrypt20              1.8.4-5                1.8.4-5+deb10u1
+  DORMANT   MEDIUM    CVE-2021-4209        libgnutls30              3.6.7-4+deb10u6        3.6.7-4+deb10u9
+  DORMANT   MEDIUM    CVE-2023-5981        libgnutls30              3.6.7-4+deb10u6        3.6.7-4+deb10u11
+  DORMANT   MEDIUM    CVE-2021-37600       libmount1                2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   MEDIUM    CVE-2020-19189       libncursesw6             6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u4
+  DORMANT   MEDIUM    CVE-2023-50495       libncursesw6             6.1+20181013-2+deb10u2 -
+  DORMANT   MEDIUM    CVE-2024-22365       libpam-modules           1.3.1-5                -
+  DORMANT   MEDIUM    CVE-2024-22365       libpam-modules-bin       1.3.1-5                -
+  DORMANT   MEDIUM    CVE-2024-22365       libpam-runtime           1.3.1-5                -
+  DORMANT   MEDIUM    CVE-2024-22365       libpam0g                 1.3.1-5                -
+  DORMANT   MEDIUM    CVE-2021-37600       libsmartcols1            2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   MEDIUM    CVE-2021-33910       libsystemd0              241-7~deb10u6          241-7~deb10u8
+  DORMANT   MEDIUM    CVE-2021-3997        libsystemd0              241-7~deb10u6          -
+  DORMANT   MEDIUM    CVE-2022-3821        libsystemd0              241-7~deb10u6          241-7~deb10u10
+  DORMANT   MEDIUM    CVE-2022-4415        libsystemd0              241-7~deb10u6          -
+  DORMANT   MEDIUM    CVE-2023-7008        libsystemd0              241-7~deb10u6          -
+  DORMANT   MEDIUM    CVE-2020-19189       libtinfo6                6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u4
+  DORMANT   MEDIUM    CVE-2023-50495       libtinfo6                6.1+20181013-2+deb10u2 -
+  DORMANT   MEDIUM    CVE-2021-33910       libudev1                 241-7~deb10u6          241-7~deb10u8
+  DORMANT   MEDIUM    CVE-2021-3997        libudev1                 241-7~deb10u6          -
+  DORMANT   MEDIUM    CVE-2022-3821        libudev1                 241-7~deb10u6          241-7~deb10u10
+  DORMANT   MEDIUM    CVE-2022-4415        libudev1                 241-7~deb10u6          -
+  DORMANT   MEDIUM    CVE-2023-7008        libudev1                 241-7~deb10u6          -
+  DORMANT   MEDIUM    CVE-2021-37600       libuuid1                 2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   MEDIUM    CVE-2021-24031       libzstd1                 1.3.8+dfsg-3           1.3.8+dfsg-3+deb10u1
+  DORMANT   MEDIUM    CVE-2021-24032       libzstd1                 1.3.8+dfsg-3           1.3.8+dfsg-3+deb10u2
+  DORMANT   MEDIUM    CVE-2023-4641        login                    1:4.5-1.1              -
+  DORMANT   MEDIUM    CVE-2021-37600       mount                    2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   MEDIUM    CVE-2020-19189       ncurses-base             6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u4
+  DORMANT   MEDIUM    CVE-2023-50495       ncurses-base             6.1+20181013-2+deb10u2 -
+  DORMANT   MEDIUM    CVE-2020-19189       ncurses-bin              6.1+20181013-2+deb10u2 6.1+20181013-2+deb10u4
+  DORMANT   MEDIUM    CVE-2023-50495       ncurses-bin              6.1+20181013-2+deb10u2 -
+  DORMANT   MEDIUM    CVE-2023-4641        passwd                   1:4.5-1.1              -
+  DORMANT   MEDIUM    CVE-2021-37600       util-linux               2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2024-28085       bsdutils                 1:2.33.1-0.1           2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2024-28085       fdisk                    2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2019-14855       gpgv                     2.2.12-1+deb10u1       -
+  DORMANT   LOW       CVE-2024-28085       libblkid1                2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2019-19126       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   LOW       CVE-2021-27645       libc-bin                 2.28-10                2.28-10+deb10u2
+  DORMANT   LOW       CVE-2024-33601       libc-bin                 2.28-10                2.28-10+deb10u4
+  DORMANT   LOW       CVE-2024-33602       libc-bin                 2.28-10                2.28-10+deb10u4
+  DORMANT   LOW       CVE-2024-28085       libfdisk1                2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2019-17543       liblz4-1                 1.8.3-1                -
+  DORMANT   LOW       CVE-2024-28085       libmount1                2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2021-36084       libsepol1                2.8-1                  -
+  DORMANT   LOW       CVE-2021-36085       libsepol1                2.8-1                  -
+  DORMANT   LOW       CVE-2021-36086       libsepol1                2.8-1                  -
+  DORMANT   LOW       CVE-2021-36087       libsepol1                2.8-1                  -
+  DORMANT   LOW       CVE-2024-28085       libsmartcols1            2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2024-28085       libuuid1                 2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2018-7169        login                    1:4.5-1.1              -
+  DORMANT   LOW       CVE-2023-29383       login                    1:4.5-1.1              -
+  DORMANT   LOW       CVE-2024-28085       mount                    2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   LOW       CVE-2018-7169        passwd                   1:4.5-1.1              -
+  DORMANT   LOW       CVE-2023-29383       passwd                   1:4.5-1.1              -
+  DORMANT   LOW       CVE-2023-39804       tar                      1.30+dfsg-6            1.30+dfsg-6+deb10u1
+  DORMANT   LOW       CVE-2024-28085       util-linux               2.33.1-0.1             2.33.1-0.1+deb10u1
+  DORMANT   UNKNOWN   DLA-3482-1           debian-archive-keyring   2019.1                 2019.1+deb10u2
+  DORMANT   UNKNOWN   DLA-3112-1           libbz2-1.0               1.0.6-9.2~deb10u1      1.0.6-9.2~deb10u2
+  DORMANT   UNKNOWN   DLA-3134-1           tzdata                   2021a-0+deb10u1        2021a-0+deb10u7
+  DORMANT   UNKNOWN   DLA-3161-1           tzdata                   2021a-0+deb10u1        2021a-0+deb10u8
+  DORMANT   UNKNOWN   DLA-3366-1           tzdata                   2021a-0+deb10u1        2021a-0+deb10u10
+  DORMANT   UNKNOWN   DLA-3412-1           tzdata                   2021a-0+deb10u1        2021a-0+deb10u11
+  DORMANT   UNKNOWN   DLA-3684-1           tzdata                   2021a-0+deb10u1        2021a-0+deb10u12
+  DORMANT   UNKNOWN   DLA-3788-1           tzdata                   2021a-0+deb10u1        2024a-0+deb10u1
+
+Evidence (first file seen per package)
+  EXECUTED  stdlib                   /usr/local/bin/gosu
+  EXECUTED  coreutils                /usr/bin/id
+  LOADED    libc6                    /lib/x86_64-linux-gnu/libc-2.28.so
+  LOADED    libssl1.1                /usr/lib/x86_64-linux-gnu/libcrypto.so.1.1
+  LOADED    libpcre3                 /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+
+Limits
+  Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "livecve"
+version = "0.1.0"
+description = "Rank container image CVEs by runtime evidence: EXECUTED, LOADED or DORMANT, observed with eBPF"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Ritvik Indupuri"}]
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Environment :: Console",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+livecve = "livecve.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ritvikindupuri/LiveCVE"
+
+[tool.setuptools]
+packages = ["livecve"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

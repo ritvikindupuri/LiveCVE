@@ -1,0 +1,58 @@
+[livecve] inventory: exporting redis:6.2.0 filesystem
+[livecve] inventory: 86 packages with file lists
+[livecve] CVEs: running trivy image redis:6.2.0
+[livecve] CVEs: 341 package findings
+[livecve] attaching eBPF tracer (bpftrace)
+[livecve] target livecve-target-c1b39ef0 started (pid 39568, cgroup id 18800)
+[livecve] workload: docker run --rm --network container:3adc19f2498b6a04a6476e229bc80f8b1c18860b1e4f9643e53ca29ee4917515 redis:6.2.0 redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop 2>&1 | tr "\r" "\n" | grep "requests per second"
+SET: 9784.74 requests per second, p50=2.375 msec
+GET: 9469.70 requests per second, p50=2.503 msec
+INCR: 9541.99 requests per second, p50=2.631 msec
+LPUSH: 9451.80 requests per second, p50=2.695 msec
+LPOP: 10416.67 requests per second, p50=2.783 msec
+[livecve] runtime: 612 events kept (5 execs, 53 opened paths, 16 executable mappings)
+
+LiveCVE 0.1.0  runtime CVE ranking
+
+Target
+  image:      redis:6.2.0
+  workload:   redis-benchmark: 5000 x SET, GET, INCR, LPUSH, LPOP
+  watched:    45s
+  collector:  eBPF (bpftrace: execve, openat, executable mmap)
+
+Summary
+  262 unique CVEs in 341 package findings
+  EXECUTED   150   a program from the vulnerable package was started
+  LOADED      45   code from the vulnerable package was loaded into a running process
+  DORMANT     67   installed, but nothing from the package ran while LiveCVE watched
+  Critical or high: 126 total, 94 executed or loaded
+
+Ranked findings (top 15 of 341)
+  TAG       SEVERITY  CVE                  PACKAGE                  INSTALLED              FIXED
+  EXECUTED  CRITICAL  CVE-2022-23806       stdlib                   v1.13.10               1.16.14, 1.17.7
+  EXECUTED  CRITICAL  CVE-2023-24538       stdlib                   v1.13.10               1.19.8, 1.20.3
+  EXECUTED  CRITICAL  CVE-2023-24540       stdlib                   v1.13.10               1.19.9, 1.20.4
+  EXECUTED  CRITICAL  CVE-2024-24790       stdlib                   v1.13.10               1.21.11, 1.22.4
+  EXECUTED  CRITICAL  CVE-2025-68121       stdlib                   v1.13.10               1.24.13, 1.25.7, 1.26.0-rc.3
+  EXECUTED  HIGH      CVE-2020-16845       stdlib                   v1.13.10               1.13.15, 1.14.7
+  EXECUTED  HIGH      CVE-2021-27918       stdlib                   v1.13.10               1.15.9, 1.16.1
+  EXECUTED  HIGH      CVE-2021-33195       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-33196       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-33198       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-39293       stdlib                   v1.13.10               1.16.8, 1.17.1
+  EXECUTED  HIGH      CVE-2021-41771       stdlib                   v1.13.10               1.16.10, 1.17.3
+  EXECUTED  HIGH      CVE-2021-41772       stdlib                   v1.13.10               1.16.10, 1.17.3
+  EXECUTED  HIGH      CVE-2021-44716       stdlib                   v1.13.10               1.16.12, 1.17.5
+  EXECUTED  HIGH      CVE-2022-23772       stdlib                   v1.13.10               1.16.14, 1.17.7
+
+Evidence (first file seen per package)
+  EXECUTED  stdlib                   /usr/local/bin/gosu
+  EXECUTED  coreutils                /usr/bin/id
+  LOADED    libc6                    /lib/x86_64-linux-gnu/libc-2.28.so
+  LOADED    libssl1.1                /usr/lib/x86_64-linux-gnu/libcrypto.so.1.1
+  LOADED    libpcre3                 /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+
+Limits
+  Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
+
+Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/redis

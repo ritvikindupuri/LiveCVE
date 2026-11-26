@@ -1,0 +1,103 @@
+{
+ "mode": "ebpf",
+ "cgroup": 18800,
+ "execs": [
+  [
+   "/usr/bin/find",
+   "find"
+  ],
+  [
+   "/usr/bin/id",
+   "id"
+  ],
+  [
+   "/usr/local/bin/docker-entrypoint.sh",
+   "dash"
+  ],
+  [
+   "/usr/local/bin/gosu",
+   "gosu"
+  ],
+  [
+   "/usr/local/bin/redis-server",
+   "redis-server"
+  ]
+ ],
+ "opens": [
+  ".",
+  "/",
+  "/dev/null",
+  "/dev/urandom",
+  "/etc/group",
+  "/etc/ld.so.cache",
+  "/etc/localtime",
+  "/etc/nsswitch.conf",
+  "/etc/passwd",
+  "/lib/x86_64-linux-gnu/libc.so.6",
+  "/lib/x86_64-linux-gnu/libdl.so.2",
+  "/lib/x86_64-linux-gnu/libm.so.6",
+  "/lib/x86_64-linux-gnu/libnss_files.so.2",
+  "/lib/x86_64-linux-gnu/libpcre.so.3",
+  "/lib/x86_64-linux-gnu/libpthread.so.0",
+  "/lib/x86_64-linux-gnu/librt.so.1",
+  "/lib/x86_64-linux-gnu/libselinux.so.1",
+  "/proc/1/stat",
+  "/proc/acpi",
+  "/proc/asound",
+  "/proc/filesystems",
+  "/proc/interrupts",
+  "/proc/kcore",
+  "/proc/keys",
+  "/proc/self/cgroup",
+  "/proc/self/maps",
+  "/proc/self/mountinfo",
+  "/proc/self/oom_score_adj",
+  "/proc/self/uid_map",
+  "/proc/sys/kernel/cap_last_cap",
+  "/proc/sys/net/core/somaxconn",
+  "/proc/sys/vm/overcommit_memory",
+  "/proc/timer_list",
+  "/sys/devices/system/cpu/online",
+  "/sys/firmware",
+  "/sys/kernel/mm/transparent_hugepage/enabled",
+  "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size",
+  "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+  "/usr/lib/x86_64-linux-gnu/libssl.so.1.1",
+  "/usr/local/bin/docker-entrypoint.sh",
+  "/var/lib/docker/overlay2/f5b1f1630fc4d3a3a0455f8cb46b32cb9c92a311939fca9cbcabc4ff89a798ee/merged",
+  "12",
+  "14",
+  "15",
+  "4",
+  "7",
+  "8",
+  "full",
+  "null",
+  "random",
+  "tty",
+  "urandom",
+  "zero"
+ ],
+ "mmap_exec": [
+  "dash",
+  "find",
+  "gosu",
+  "id",
+  "ld-2.28.so",
+  "libc-2.28.so",
+  "libcrypto.so.1.1",
+  "libdl-2.28.so",
+  "libm-2.28.so",
+  "libnss_files-2.28.so",
+  "libpcre.so.3.13.3",
+  "libpthread-2.28.so",
+  "librt-2.28.so",
+  "libselinux.so.1",
+  "libssl.so.1.1",
+  "redis-server"
+ ],
+ "maps": [],
+ "notes": [],
+ "raw_events": 612,
+ "watched": 45
+}

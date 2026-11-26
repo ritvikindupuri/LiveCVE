@@ -1,0 +1,251 @@
+=== LiveCVE version ===
+livecve 0.1.0
+=== Images ===
+sha256:248c7c9a1bb66c22bcd6b676f3063a724ea2ad38f86bc4ce5abec4eb580cfd71
+sha256:d37e47cbefcf1ccdd2bb3d8dafcb19a9209b809bb38f7a7bea238929fd5f1686
+docker.io/library/nginx:1.21.0
+docker.io/library/redis:6.2.0
+docker.io/library/busybox:latest
+=== nginx: nginx:1.21.0 (ebpf) ===
+[livecve] inventory: exporting nginx:1.21.0 filesystem
+[livecve] inventory: 135 packages with file lists
+[livecve] CVEs: running trivy image nginx:1.21.0
+[livecve] CVEs: 394 package findings
+[livecve] attaching eBPF tracer (bpftrace)
+[livecve] target livecve-target-8bcb26c1 started (pid 37995, cgroup id 18390)
+[livecve] workload: docker run --rm --network container:c4971277e71f90b051bc79f0bc5b88f54352c403687699dc78b9d39d0b0ef7b0 busybox:latest sh -c "for i in \$(seq 1 200); do wget -q -O /dev/null http://127.0.0.1/; wget -q -O /dev/null http://127.0.0.1/missing 2>/dev/null; done"
+[livecve] runtime: 493 events kept (15 execs, 69 opened paths, 26 executable mappings)
+
+LiveCVE 0.1.0  runtime CVE ranking
+
+Target
+  image:      nginx:1.21.0
+  workload:   busybox wget: 200 x GET / and 200 x GET /missing
+  watched:    45s
+  collector:  eBPF (bpftrace: execve, openat, executable mmap)
+
+Summary
+  252 unique CVEs in 394 package findings
+  EXECUTED     2   a program from the vulnerable package was started
+  LOADED      47   code from the vulnerable package was loaded into a running process
+  DORMANT    203   installed, but nothing from the package ran while LiveCVE watched
+  Critical or high: 105 total, 24 executed or loaded
+
+Ranked findings (top 15 of 394)
+  TAG       SEVERITY  CVE                  PACKAGE                  INSTALLED              FIXED
+  EXECUTED  CRITICAL  CVE-2022-1664        dpkg                     1.19.7                 1.19.8
+  EXECUTED  LOW       CVE-2016-2781        coreutils                8.30-3                 -
+  LOADED    CRITICAL  CVE-2021-33574       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2021-35942       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2022-23218       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2022-23219       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2021-3711        libssl1.1                1.1.1d-0+deb10u6       1.1.1d-0+deb10u7
+  LOADED    CRITICAL  CVE-2022-37434       zlib1g                   1:1.2.11.dfsg-1        1:1.2.11.dfsg-1+deb10u2
+  LOADED    CRITICAL  CVE-2023-45853       zlib1g                   1:1.2.11.dfsg-1        -
+  LOADED    HIGH      CVE-2020-1751        libc6                    2.28-10                -
+  LOADED    HIGH      CVE-2020-1752        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2020-6096        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2021-3326        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2021-3999        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2024-2961        libc6                    2.28-10                2.28-10+deb10u3
+
+Evidence (first file seen per package)
+  EXECUTED  dpkg                     /usr/bin/dpkg-query
+  EXECUTED  coreutils                /bin/touch
+  LOADED    libc6                    /lib/x86_64-linux-gnu/libc-2.28.so
+  LOADED    libssl1.1                /usr/lib/x86_64-linux-gnu/libcrypto.so.1.1
+  LOADED    zlib1g                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+  LOADED    libpcre3                 /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+
+Limits
+  Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
+
+Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/nginx
+=== redis: redis:6.2.0 (ebpf) ===
+[livecve] inventory: exporting redis:6.2.0 filesystem
+[livecve] inventory: 86 packages with file lists
+[livecve] CVEs: running trivy image redis:6.2.0
+[livecve] CVEs: 341 package findings
+[livecve] attaching eBPF tracer (bpftrace)
+[livecve] target livecve-target-c1b39ef0 started (pid 39568, cgroup id 18800)
+[livecve] workload: docker run --rm --network container:3adc19f2498b6a04a6476e229bc80f8b1c18860b1e4f9643e53ca29ee4917515 redis:6.2.0 redis-benchmark -q -n 5000 -t set,get,incr,lpush,lpop 2>&1 | tr "\r" "\n" | grep "requests per second"
+SET: 9784.74 requests per second, p50=2.375 msec
+GET: 9469.70 requests per second, p50=2.503 msec
+INCR: 9541.99 requests per second, p50=2.631 msec
+LPUSH: 9451.80 requests per second, p50=2.695 msec
+LPOP: 10416.67 requests per second, p50=2.783 msec
+[livecve] runtime: 612 events kept (5 execs, 53 opened paths, 16 executable mappings)
+
+LiveCVE 0.1.0  runtime CVE ranking
+
+Target
+  image:      redis:6.2.0
+  workload:   redis-benchmark: 5000 x SET, GET, INCR, LPUSH, LPOP
+  watched:    45s
+  collector:  eBPF (bpftrace: execve, openat, executable mmap)
+
+Summary
+  262 unique CVEs in 341 package findings
+  EXECUTED   150   a program from the vulnerable package was started
+  LOADED      45   code from the vulnerable package was loaded into a running process
+  DORMANT     67   installed, but nothing from the package ran while LiveCVE watched
+  Critical or high: 126 total, 94 executed or loaded
+
+Ranked findings (top 15 of 341)
+  TAG       SEVERITY  CVE                  PACKAGE                  INSTALLED              FIXED
+  EXECUTED  CRITICAL  CVE-2022-23806       stdlib                   v1.13.10               1.16.14, 1.17.7
+  EXECUTED  CRITICAL  CVE-2023-24538       stdlib                   v1.13.10               1.19.8, 1.20.3
+  EXECUTED  CRITICAL  CVE-2023-24540       stdlib                   v1.13.10               1.19.9, 1.20.4
+  EXECUTED  CRITICAL  CVE-2024-24790       stdlib                   v1.13.10               1.21.11, 1.22.4
+  EXECUTED  CRITICAL  CVE-2025-68121       stdlib                   v1.13.10               1.24.13, 1.25.7, 1.26.0-rc.3
+  EXECUTED  HIGH      CVE-2020-16845       stdlib                   v1.13.10               1.13.15, 1.14.7
+  EXECUTED  HIGH      CVE-2021-27918       stdlib                   v1.13.10               1.15.9, 1.16.1
+  EXECUTED  HIGH      CVE-2021-33195       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-33196       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-33198       stdlib                   v1.13.10               1.15.13, 1.16.5
+  EXECUTED  HIGH      CVE-2021-39293       stdlib                   v1.13.10               1.16.8, 1.17.1
+  EXECUTED  HIGH      CVE-2021-41771       stdlib                   v1.13.10               1.16.10, 1.17.3
+  EXECUTED  HIGH      CVE-2021-41772       stdlib                   v1.13.10               1.16.10, 1.17.3
+  EXECUTED  HIGH      CVE-2021-44716       stdlib                   v1.13.10               1.16.12, 1.17.5
+  EXECUTED  HIGH      CVE-2022-23772       stdlib                   v1.13.10               1.16.14, 1.17.7
+
+Evidence (first file seen per package)
+  EXECUTED  stdlib                   /usr/local/bin/gosu
+  EXECUTED  coreutils                /usr/bin/id
+  LOADED    libc6                    /lib/x86_64-linux-gnu/libc-2.28.so
+  LOADED    libssl1.1                /usr/lib/x86_64-linux-gnu/libcrypto.so.1.1
+  LOADED    libpcre3                 /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+
+Limits
+  Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
+
+Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/redis
+=== pyapp: livecve-demo-pyapp:old (ebpf) ===
+[livecve] inventory: exporting livecve-demo-pyapp:old filesystem
+[livecve] inventory: 124 packages with file lists
+[livecve] CVEs: running trivy image livecve-demo-pyapp:old
+[livecve] CVEs: 690 package findings
+[livecve] attaching eBPF tracer (bpftrace)
+[livecve] target livecve-target-704efb0d started (pid 40671, cgroup id 19046)
+[livecve] workload: docker run --rm --network container:7e5cea2f39d5f5ee99bdde04cfe88884c2eed102de02a11ee6e543a1c08452a0 busybox:latest sh -c "for i in \$(seq 1 100); do wget -q -O /dev/null http://127.0.0.1:8000/health; wget -q -O /dev/null http://127.0.0.1:8000/parse; done"
+[livecve] runtime: 504 events kept (1 execs, 417 opened paths, 42 executable mappings)
+
+LiveCVE 0.1.0  runtime CVE ranking
+
+Target
+  image:      livecve-demo-pyapp:old
+  workload:   busybox wget: 100 x GET /health and 100 x GET /parse
+  watched:    45s
+  collector:  eBPF (bpftrace: execve, openat, executable mmap)
+
+Summary
+  415 unique CVEs in 690 package findings
+  EXECUTED     0   a program from the vulnerable package was started
+  LOADED     138   code from the vulnerable package was loaded into a running process
+  DORMANT    277   installed, but nothing from the package ran while LiveCVE watched
+  Critical or high: 142 total, 28 executed or loaded
+
+Ranked findings (top 15 of 690)
+  TAG       SEVERITY  CVE                  PACKAGE                  INSTALLED              FIXED
+  LOADED    CRITICAL  CVE-2023-45853       zlib1g                   1:1.2.11.dfsg-2+deb11u -
+  LOADED    HIGH      CVE-2023-30861       Flask                    2.0.1                  2.3.2, 2.2.5
+  LOADED    HIGH      CVE-2023-25577       Werkzeug                 2.0.1                  2.2.3
+  LOADED    HIGH      CVE-2024-34069       Werkzeug                 2.0.1                  3.0.3
+  LOADED    HIGH      CVE-2025-69421       libssl1.1                1.1.1w-0+deb11u3       1.1.1w-0+deb11u5
+  LOADED    HIGH      CVE-2026-107494      libssl1.1                1.1.1w-0+deb11u3       -
+  LOADED    HIGH      CVE-2026-124709      libssl1.1                1.1.1w-0+deb11u3       -
+  LOADED    HIGH      CVE-2026-28387       libssl1.1                1.1.1w-0+deb11u3       1.1.1w-0+deb11u7
+  LOADED    HIGH      CVE-2026-28388       libssl1.1                1.1.1w-0+deb11u3       1.1.1w-0+deb11u7
+  LOADED    HIGH      CVE-2026-28389       libssl1.1                1.1.1w-0+deb11u3       1.1.1w-0+deb11u7
+  LOADED    HIGH      CVE-2026-28390       libssl1.1                1.1.1w-0+deb11u3       1.1.1w-0+deb11u7
+  LOADED    HIGH      CVE-2026-45447       libssl1.1                1.1.1w-0+deb11u3       1.1.1w-0+deb11u8
+  LOADED    HIGH      CVE-2026-84782       libssl1.1                1.1.1w-0+deb11u3       -
+  LOADED    HIGH      CVE-2026-53613       libuuid1                 2.36.1-8+deb11u2       -
+  LOADED    HIGH      CVE-2026-53615       libuuid1                 2.36.1-8+deb11u2       -
+
+Evidence (first file seen per package)
+  LOADED    zlib1g                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+  LOADED    Flask                    /usr/local/lib/python3.9/site-packages/flask/__pycache__/__init__.cpython-39.pyc
+  LOADED    Werkzeug                 /usr/local/lib/python3.9/site-packages/werkzeug/__pycache__/__init__.cpython-39.pyc
+  LOADED    libssl1.1                /usr/lib/x86_64-linux-gnu/libcrypto.so.1.1
+  LOADED    libuuid1                 /usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0
+  LOADED    urllib3                  /usr/local/lib/python3.9/site-packages/urllib3/__pycache__/__init__.cpython-39.pyc
+  LOADED    Jinja2                   /usr/local/lib/python3.9/site-packages/jinja2/__pycache__/__init__.cpython-39.pyc
+  LOADED    idna                     /usr/local/lib/python3.9/site-packages/idna/__pycache__/__init__.cpython-39.pyc
+  LOADED    libbz2-1.0               /lib/x86_64-linux-gnu/libbz2.so.1.0.4
+  LOADED    libc6                    /lib/x86_64-linux-gnu/libc-2.31.so
+  LOADED    liblzma5                 /lib/x86_64-linux-gnu/liblzma.so.5.2.5
+  LOADED    requests                 /usr/local/lib/python3.9/site-packages/requests/__pycache__/__init__.cpython-39.pyc
+
+Limits
+  Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
+
+Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/pyapp
+=== nginx-fallback: nginx:1.21.0 (procmaps) ===
+[livecve] inventory: exporting nginx:1.21.0 filesystem
+[livecve] inventory: 135 packages with file lists
+[livecve] CVEs: running trivy image nginx:1.21.0
+[livecve] CVEs: 394 package findings
+[livecve] eBPF unavailable: FALLBACK to /proc/<pid>/maps sampling
+[livecve] target livecve-target-4dd1d42b started (pid 41998, cgroup id 19292)
+[livecve] workload: docker run --rm --network container:0b34131db1d0f10415674a87106bea166d2f4e3fa454764f46887e110f0fd837 busybox:latest sh -c "for i in \$(seq 1 200); do wget -q -O /dev/null http://127.0.0.1/; wget -q -O /dev/null http://127.0.0.1/missing 2>/dev/null; done"
+[livecve] runtime: 2160 events kept (1 execs, 0 opened paths, 11 executable mappings)
+
+LiveCVE 0.1.0  runtime CVE ranking
+
+Target
+  image:      nginx:1.21.0
+  workload:   busybox wget: 200 x GET / and 200 x GET /missing
+  watched:    45s
+  collector:  FALLBACK /proc/<pid>/maps sampling (eBPF unavailable)
+
+Summary
+  252 unique CVEs in 394 package findings
+  EXECUTED     0   a program from the vulnerable package was started
+  LOADED      47   code from the vulnerable package was loaded into a running process
+  DORMANT    205   installed, but nothing from the package ran while LiveCVE watched
+  Critical or high: 105 total, 23 executed or loaded
+
+Ranked findings (top 15 of 394)
+  TAG       SEVERITY  CVE                  PACKAGE                  INSTALLED              FIXED
+  LOADED    CRITICAL  CVE-2021-33574       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2021-35942       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2022-23218       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2022-23219       libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    CRITICAL  CVE-2021-3711        libssl1.1                1.1.1d-0+deb10u6       1.1.1d-0+deb10u7
+  LOADED    CRITICAL  CVE-2022-37434       zlib1g                   1:1.2.11.dfsg-1        1:1.2.11.dfsg-1+deb10u2
+  LOADED    CRITICAL  CVE-2023-45853       zlib1g                   1:1.2.11.dfsg-1        -
+  LOADED    HIGH      CVE-2020-1751        libc6                    2.28-10                -
+  LOADED    HIGH      CVE-2020-1752        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2020-6096        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2021-3326        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2021-3999        libc6                    2.28-10                2.28-10+deb10u2
+  LOADED    HIGH      CVE-2024-2961        libc6                    2.28-10                2.28-10+deb10u3
+  LOADED    HIGH      CVE-2024-33599       libc6                    2.28-10                2.28-10+deb10u4
+  LOADED    HIGH      CVE-2021-3712        libssl1.1                1.1.1d-0+deb10u6       1.1.1d-0+deb10u7
+
+Evidence (first file seen per package)
+  LOADED    libc6                    /lib/x86_64-linux-gnu/ld-2.28.so
+  LOADED    libssl1.1                /usr/lib/x86_64-linux-gnu/libcrypto.so.1.1
+  LOADED    zlib1g                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+  LOADED    libpcre3                 /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+
+Limits
+  Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.
+
+Wrote report.txt, livecve.json, livecve.sarif, report.md to /home/op2rfrc8/LiveCVE/examples/nginx-fallback
+=== Unit tests ===
+......................                                                   [100%]
+22 passed in 1.13s
+=== Demo complete ===
+total 44
+drwxrwxr-x 6 op2rfrc8 op2rfrc8 4096 Nov 26 17:09 .
+drwxrwxr-x 9 op2rfrc8 op2rfrc8 4096 Nov 26 17:10 ..
+drwxrwxr-x 2 op2rfrc8 op2rfrc8 4096 Nov 26 17:06 nginx
+drwxrwxr-x 2 op2rfrc8 op2rfrc8 4096 Nov 26 17:10 nginx-fallback
+-rw-rw-r-- 1 op2rfrc8 op2rfrc8 3600 Nov 26 17:10 nginx-fallback-run.txt
+-rw-rw-r-- 1 op2rfrc8 op2rfrc8 3647 Nov 26 17:06 nginx-run.txt
+drwxrwxr-x 2 op2rfrc8 op2rfrc8 4096 Nov 26 17:09 pyapp
+-rw-rw-r-- 1 op2rfrc8 op2rfrc8 4389 Nov 26 17:09 pyapp-run.txt
+drwxrwxr-x 2 op2rfrc8 op2rfrc8 4096 Nov 26 17:08 redis
+-rw-rw-r-- 1 op2rfrc8 op2rfrc8 3834 Nov 26 17:08 redis-run.txt

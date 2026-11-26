@@ -1,0 +1,4650 @@
+{
+  "tool": "LiveCVE",
+  "version": "0.1.0",
+  "image": "redis:6.2.0",
+  "workload": "redis-benchmark: 5000 x SET, GET, INCR, LPUSH, LPOP",
+  "duration": 45,
+  "mode": "ebpf",
+  "notes": [],
+  "summary": {
+    "unique_cves": 262,
+    "findings": 341,
+    "cves_by_tag": {
+      "EXECUTED": 150,
+      "LOADED": 45,
+      "DORMANT": 67,
+      "UNMAPPED": 0
+    },
+    "cves_by_tag_and_severity": {
+      "EXECUTED": {
+        "CRITICAL": 5,
+        "HIGH": 69,
+        "MEDIUM": 70,
+        "LOW": 6,
+        "UNKNOWN": 0
+      },
+      "LOADED": {
+        "CRITICAL": 5,
+        "HIGH": 15,
+        "MEDIUM": 19,
+        "LOW": 6,
+        "UNKNOWN": 0
+      },
+      "DORMANT": {
+        "CRITICAL": 8,
+        "HIGH": 24,
+        "MEDIUM": 17,
+        "LOW": 10,
+        "UNKNOWN": 8
+      },
+      "UNMAPPED": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      }
+    },
+    "packages_by_tag": {
+      "EXECUTED": 2,
+      "LOADED": 3,
+      "DORMANT": 50,
+      "UNMAPPED": 0
+    }
+  },
+  "limits": "Library-level evidence only: LOADED means the library was in memory, not that the vulnerable function was called. DORMANT covers only the observed workload window.",
+  "findings": [
+    {
+      "cve": "CVE-2022-23806",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "CRITICAL",
+      "fixed": "1.16.14, 1.17.7",
+      "title": "golang: crypto/elliptic: IsOnCurve returns true for invalid field elements",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-23806"
+    },
+    {
+      "cve": "CVE-2023-24538",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "CRITICAL",
+      "fixed": "1.19.8, 1.20.3",
+      "title": "golang: html/template: backticks not treated as string delimiters",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-24538"
+    },
+    {
+      "cve": "CVE-2023-24540",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "CRITICAL",
+      "fixed": "1.19.9, 1.20.4",
+      "title": "golang: html/template: improper handling of JavaScript whitespace",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-24540"
+    },
+    {
+      "cve": "CVE-2024-24790",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "CRITICAL",
+      "fixed": "1.21.11, 1.22.4",
+      "title": "golang: net/netip: Unexpected behavior from Is methods for IPv4-mapped IPv6 addresses",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-24790"
+    },
+    {
+      "cve": "CVE-2025-68121",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "CRITICAL",
+      "fixed": "1.24.13, 1.25.7, 1.26.0-rc.3",
+      "title": "crypto/tls: crypto/tls: Incorrect certificate validation during TLS session resumption",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-68121"
+    },
+    {
+      "cve": "CVE-2020-16845",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.13.15, 1.14.7",
+      "title": "golang: ReadUvarint and ReadVarint can read an unlimited number of bytes from invalid inputs",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-16845"
+    },
+    {
+      "cve": "CVE-2021-27918",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.15.9, 1.16.1",
+      "title": "golang: encoding/xml: infinite loop when using xml.NewTokenDecoder with a custom TokenReader",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-27918"
+    },
+    {
+      "cve": "CVE-2021-33195",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.15.13, 1.16.5",
+      "title": "golang: net: lookup functions may return invalid host names",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33195"
+    },
+    {
+      "cve": "CVE-2021-33196",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.15.13, 1.16.5",
+      "title": "golang: archive/zip: malformed archive may cause panic or memory exhaustion",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33196"
+    },
+    {
+      "cve": "CVE-2021-33198",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.15.13, 1.16.5",
+      "title": "golang: math/big.Rat: may cause a panic or an unrecoverable fatal error if passed inputs with very large exponents",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33198"
+    },
+    {
+      "cve": "CVE-2021-39293",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.16.8, 1.17.1",
+      "title": "golang: archive/zip: malformed archive may cause panic or memory exhaustion (incomplete fix of CVE-2021-33196)",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-39293"
+    },
+    {
+      "cve": "CVE-2021-41771",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.16.10, 1.17.3",
+      "title": "golang: debug/macho: invalid dynamic symbol table command can cause panic",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-41771"
+    },
+    {
+      "cve": "CVE-2021-41772",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.16.10, 1.17.3",
+      "title": "golang: archive/zip: Reader.Open panics on empty string",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-41772"
+    },
+    {
+      "cve": "CVE-2021-44716",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.16.12, 1.17.5",
+      "title": "golang: net/http: limit growth of header canonicalization cache",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-44716"
+    },
+    {
+      "cve": "CVE-2022-23772",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.16.14, 1.17.7",
+      "title": "golang: math/big: uncontrolled memory consumption due to an unhandled overflow via Rat.SetString",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-23772"
+    },
+    {
+      "cve": "CVE-2022-24675",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.9, 1.18.1",
+      "title": "golang: encoding/pem: fix stack overflow in Decode",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-24675"
+    },
+    {
+      "cve": "CVE-2022-24921",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.16.15, 1.17.8",
+      "title": "golang: regexp: stack exhaustion via a deeply nested expression",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-24921"
+    },
+    {
+      "cve": "CVE-2022-27664",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.18.6, 1.19.1",
+      "title": "golang: net/http: handle server errors after sending GOAWAY",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-27664"
+    },
+    {
+      "cve": "CVE-2022-28131",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: encoding/xml: stack exhaustion in Decoder.Skip",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-28131"
+    },
+    {
+      "cve": "CVE-2022-28327",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.9, 1.18.1",
+      "title": "golang: crypto/elliptic: panic caused by oversized scalar",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-28327"
+    },
+    {
+      "cve": "CVE-2022-2879",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.18.7, 1.19.2",
+      "title": "golang: archive/tar: github.com/vbatts/tar-split: unbounded memory consumption when reading headers",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-2879"
+    },
+    {
+      "cve": "CVE-2022-2880",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.18.7, 1.19.2",
+      "title": "golang: net/http/httputil: ReverseProxy should not forward unparseable query parameters",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-2880"
+    },
+    {
+      "cve": "CVE-2022-29804",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.11, 1.18.3",
+      "title": "ELSA-2022-17957: ol8addon security update (IMPORTANT)",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-29804"
+    },
+    {
+      "cve": "CVE-2022-30580",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.11, 1.18.3",
+      "title": "golang: os/exec: Code injection in Cmd.Start",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-30580"
+    },
+    {
+      "cve": "CVE-2022-30630",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: io/fs: stack exhaustion in Glob",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-30630"
+    },
+    {
+      "cve": "CVE-2022-30631",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: compress/gzip: stack exhaustion in Reader.Read",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-30631"
+    },
+    {
+      "cve": "CVE-2022-30632",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: path/filepath: stack exhaustion in Glob",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-30632"
+    },
+    {
+      "cve": "CVE-2022-30633",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: encoding/xml: stack exhaustion in Unmarshal",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-30633"
+    },
+    {
+      "cve": "CVE-2022-30634",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.11, 1.18.3",
+      "title": "ELSA-2022-17957: ol8addon security update (IMPORTANT)",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-30634"
+    },
+    {
+      "cve": "CVE-2022-30635",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: encoding/gob: stack exhaustion in Decoder.Decode",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-30635"
+    },
+    {
+      "cve": "CVE-2022-32189",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.17.13, 1.18.5",
+      "title": "golang: math/big: decoding big.Float and big.Rat types can panic if the encoded message is too short, potentially allowing a denial of service",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-32189"
+    },
+    {
+      "cve": "CVE-2022-41715",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.18.7, 1.19.2",
+      "title": "golang: regexp/syntax: limit memory used by parsing regexps",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-41715"
+    },
+    {
+      "cve": "CVE-2022-41716",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.18.8, 1.19.3",
+      "title": "Due to unsanitized NUL values, attackers may be able to maliciously se ...",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-41716"
+    },
+    {
+      "cve": "CVE-2022-41720",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.18.9, 1.19.4",
+      "title": "golang: os, net/http: avoid escapes from os.DirFS and http.Dir on Windows",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-41720"
+    },
+    {
+      "cve": "CVE-2022-41722",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.6, 1.20.1",
+      "title": "golang: path/filepath: path-filepath filepath.Clean path traversal",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-41722"
+    },
+    {
+      "cve": "CVE-2022-41723",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.6, 1.20.1",
+      "title": "golang.org/x/net/http2: avoid quadratic complexity in HPACK decoding",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-41723"
+    },
+    {
+      "cve": "CVE-2022-41724",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.6, 1.20.1",
+      "title": "golang: crypto/tls: large handshake records may cause panics",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-41724"
+    },
+    {
+      "cve": "CVE-2022-41725",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.6, 1.20.1",
+      "title": "golang: net/http, mime/multipart: denial of service from excessive resource consumption",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-41725"
+    },
+    {
+      "cve": "CVE-2023-24534",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.8, 1.20.3",
+      "title": "golang: net/http, net/textproto: denial of service from excessive memory allocation",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-24534"
+    },
+    {
+      "cve": "CVE-2023-24536",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.8, 1.20.3",
+      "title": "golang: net/http, net/textproto, mime/multipart: denial of service from excessive resource consumption",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-24536"
+    },
+    {
+      "cve": "CVE-2023-24537",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.8, 1.20.3",
+      "title": "golang: go/parser: Infinite loop in parsing",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-24537"
+    },
+    {
+      "cve": "CVE-2023-24539",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.9, 1.20.4",
+      "title": "golang: html/template: improper sanitization of CSS values",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-24539"
+    },
+    {
+      "cve": "CVE-2023-29400",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.9, 1.20.4",
+      "title": "golang: html/template: improper handling of empty HTML attributes",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29400"
+    },
+    {
+      "cve": "CVE-2023-29403",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.19.10, 1.20.5",
+      "title": "golang: runtime: unexpected behavior of setuid/setgid binaries",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29403"
+    },
+    {
+      "cve": "CVE-2023-39325",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.20.10, 1.21.3",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-39325"
+    },
+    {
+      "cve": "CVE-2023-45283",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.20.11, 1.21.4, 1.20.12, 1.21.5",
+      "title": "The filepath package does not recognize paths with a \\??\\ prefix as sp ...",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45283"
+    },
+    {
+      "cve": "CVE-2023-45287",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.20.0",
+      "title": "golang: crypto/tls: Timing Side Channel attack in RSA based TLS key exchanges.",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45287"
+    },
+    {
+      "cve": "CVE-2023-45288",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.21.9, 1.22.2",
+      "title": "golang: net/http, x/net/http2: unlimited number of CONTINUATION frames causes DoS",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45288"
+    },
+    {
+      "cve": "CVE-2024-34156",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.22.7, 1.23.1",
+      "title": "encoding/gob: golang: Calling Decoder.Decode on a message which contains deeply nested structures can cause a panic due to stack exhaustion",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-34156"
+    },
+    {
+      "cve": "CVE-2025-61726",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.24.12, 1.25.6",
+      "title": "golang: net/url: Memory exhaustion in query parameter parsing in net/url",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-61726"
+    },
+    {
+      "cve": "CVE-2025-61729",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.24.11, 1.25.5",
+      "title": "crypto/x509: golang: Denial of Service due to excessive resource consumption via crafted certificate",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-61729"
+    },
+    {
+      "cve": "CVE-2026-111943",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.26.10, 1.27.3",
+      "title": "crypto/x509: golang: crypto/x509: Man-in-the-middle attacks via untrusted intermediate certificates",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-111943"
+    },
+    {
+      "cve": "CVE-2026-25679",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.8, 1.26.1",
+      "title": "net/url: Incorrect parsing of IPv6 host literals in net/url",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-25679"
+    },
+    {
+      "cve": "CVE-2026-27145",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.11, 1.26.4",
+      "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-27145"
+    },
+    {
+      "cve": "CVE-2026-32280",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.9, 1.26.2",
+      "title": "crypto/x509: crypto/tls: golang: Go: Denial of Service vulnerability in certificate chain building",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-32280"
+    },
+    {
+      "cve": "CVE-2026-32281",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.9, 1.26.2",
+      "title": "crypto/x509: golang: Go crypto/x509: Denial of Service via inefficient certificate chain validation",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-32281"
+    },
+    {
+      "cve": "CVE-2026-32283",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.9, 1.26.2",
+      "title": "crypto/tls: golang: Go crypto/tls: Denial of Service via multiple TLS 1.3 key update messages",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-32283"
+    },
+    {
+      "cve": "CVE-2026-33811",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.10, 1.26.3",
+      "title": "net: golang: Go net package: Denial of Service via long CNAME response in LookupCNAME",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-33811"
+    },
+    {
+      "cve": "CVE-2026-33814",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.10, 1.26.3",
+      "title": "net/http/internal/http2: golang: golang.org/x/net: Go HTTP/2: Denial of Service via malformed SETTINGS_MAX_FRAME_SIZE frame",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-33814"
+    },
+    {
+      "cve": "CVE-2026-33818",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-33818"
+    },
+    {
+      "cve": "CVE-2026-39820",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.10, 1.26.3",
+      "title": "net/mail: golang: Go net/mail: Denial of Service via crafted email inputs",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-39820"
+    },
+    {
+      "cve": "CVE-2026-39821",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "title": "golang.org/x/net/idna: golang: net/http: golang.org/x/net/idna: Privilege escalation via incorrect Punycode label processing",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-39821"
+    },
+    {
+      "cve": "CVE-2026-39822",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.12, 1.26.5, 1.27.0-rc.2",
+      "title": "golang: Go os.Root: Symlink following vulnerability allows directory traversal",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-39822"
+    },
+    {
+      "cve": "CVE-2026-39836",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.10, 1.26.3",
+      "title": "net: golang: Go net package: Denial of Service via NUL byte in Dial and LookupPort on Windows",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-39836"
+    },
+    {
+      "cve": "CVE-2026-42499",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.10, 1.26.3",
+      "title": "net/mail: golang: net/mail: Denial of Service via pathological email address parsing",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42499"
+    },
+    {
+      "cve": "CVE-2026-42504",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.11, 1.26.4",
+      "title": "mime: golang: Golang MIME: Denial of Service via maliciously-crafted MIME header",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42504"
+    },
+    {
+      "cve": "CVE-2026-56853",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "title": "net/http: golang: Go net/http: Unencrypted HTTP/2 connections vulnerable to Denial of Service",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56853"
+    },
+    {
+      "cve": "CVE-2026-56858",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "title": "html/template: golang: Go html/template: Cross-Site Scripting via pathological input",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56858"
+    },
+    {
+      "cve": "CVE-2026-56859",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "title": "encoding/xml: golang: Go: Denial of Service via XML decoding recursion depth issue",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56859"
+    },
+    {
+      "cve": "CVE-2026-56860",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "title": "net/url: golang: golang net/url: Denial of Service from quadratic complexity in path resolution",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56860"
+    },
+    {
+      "cve": "CVE-2026-56862",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "title": "crypto/tls: golang: Golang crypto/tls: Denial of Service via indefinite KeyUpdate messages",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56862"
+    },
+    {
+      "cve": "CVE-2026-78667",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78667"
+    },
+    {
+      "cve": "CVE-2026-78669",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/http: net/http/internal/http2: golang.org/x/net/http2: net/http: Denial of Service via excessive HTTP/2 SETTINGS frames",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78669"
+    },
+    {
+      "cve": "CVE-2026-97031",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "HIGH",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "crypto/tls: golang: crypto/tls: Denial of Service via multiple ECH outer extension references",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-97031"
+    },
+    {
+      "cve": "CVE-2020-14039",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.13.13, 1.14.5",
+      "title": "CVE-2020-14039 affecting package golang 1.13.11-",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-14039"
+    },
+    {
+      "cve": "CVE-2020-15586",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.13.13, 1.14.5",
+      "title": "golang: data race in certain net/http servers including ReverseProxy can lead to DoS",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-15586"
+    },
+    {
+      "cve": "CVE-2020-24553",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.14.8, 1.15.1",
+      "title": "golang: default Content-Type setting in net/http/cgi and net/http/fcgi could cause XSS",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-24553"
+    },
+    {
+      "cve": "CVE-2021-3114",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.14.14, 1.15.7",
+      "title": "golang: crypto/elliptic: incorrect operations on the P-224 curve",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3114"
+    },
+    {
+      "cve": "CVE-2021-31525",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.15.12, 1.16.4",
+      "title": "golang: net/http: panic in ReadRequest and ReadResponse when reading a very large header",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-31525"
+    },
+    {
+      "cve": "CVE-2021-33197",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.15.13, 1.16.5",
+      "title": "golang: net/http/httputil: ReverseProxy forwards connection headers if first one is empty",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33197"
+    },
+    {
+      "cve": "CVE-2021-34558",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.15.14, 1.16.6",
+      "title": "golang: crypto/tls: certificate of wrong type is causing TLS client to panic",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-34558"
+    },
+    {
+      "cve": "CVE-2021-36221",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.15.15, 1.16.7",
+      "title": "golang: net/http/httputil: panic due to racy read of persistConn after handler panic",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-36221"
+    },
+    {
+      "cve": "CVE-2021-44717",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.16.12, 1.17.5",
+      "title": "golang: syscall: don't close fd 0 on ForkExec error",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-44717"
+    },
+    {
+      "cve": "CVE-2022-1705",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: net/http: improper sanitization of Transfer-Encoding header",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1705"
+    },
+    {
+      "cve": "CVE-2022-1962",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: go/parser: stack exhaustion in all Parse* functions",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1962"
+    },
+    {
+      "cve": "CVE-2022-29526",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.17.10, 1.18.2",
+      "title": "golang: syscall: faccessat checks wrong group",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-29526"
+    },
+    {
+      "cve": "CVE-2022-32148",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.17.12, 1.18.4",
+      "title": "golang: net/http/httputil: NewSingleHostReverseProxy - omit X-Forwarded-For not working",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-32148"
+    },
+    {
+      "cve": "CVE-2022-41717",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.18.9, 1.19.4",
+      "title": "golang: net/http: excessive memory growth in a Go server accepting HTTP/2 requests",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-41717"
+    },
+    {
+      "cve": "CVE-2023-24532",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.19.7, 1.20.2",
+      "title": "golang: crypto/internal/nistec: specific unreduced P-256 scalars produce incorrect results",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-24532"
+    },
+    {
+      "cve": "CVE-2023-29406",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.19.11, 1.20.6",
+      "title": "golang: net/http: insufficient sanitization of Host header",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29406"
+    },
+    {
+      "cve": "CVE-2023-29409",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.19.12, 1.20.7, 1.21.0-rc.4",
+      "title": "golang: crypto/tls: slow verification of certificate chains containing large RSA keys",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29409"
+    },
+    {
+      "cve": "CVE-2023-39318",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.20.8, 1.21.1",
+      "title": "golang: html/template: improper handling of HTML-like comments within script contexts",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-39318"
+    },
+    {
+      "cve": "CVE-2023-39319",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.20.8, 1.21.1",
+      "title": "golang: html/template: improper handling of special tags within script contexts",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-39319"
+    },
+    {
+      "cve": "CVE-2023-39326",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.20.12, 1.21.5",
+      "title": "golang: net/http/internal: Denial of Service (DoS) via Resource Consumption via HTTP requests",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-39326"
+    },
+    {
+      "cve": "CVE-2023-45284",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.20.11, 1.21.4",
+      "title": "On Windows, The IsLocal function does not correctly detect reserved de ...",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45284"
+    },
+    {
+      "cve": "CVE-2023-45289",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.21.8, 1.22.1",
+      "title": "golang: net/http/cookiejar: incorrect forwarding of sensitive headers and cookies on HTTP redirect",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45289"
+    },
+    {
+      "cve": "CVE-2023-45290",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.21.8, 1.22.1",
+      "title": "golang: net/http: golang: mime/multipart: golang: net/textproto: memory exhaustion in Request.ParseMultipartForm",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45290"
+    },
+    {
+      "cve": "CVE-2024-24783",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.21.8, 1.22.1",
+      "title": "golang: crypto/x509: Verify panics on certificates with an unknown public key algorithm",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-24783"
+    },
+    {
+      "cve": "CVE-2024-24784",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.21.8, 1.22.1",
+      "title": "golang: net/mail: comments in display names are incorrectly handled",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-24784"
+    },
+    {
+      "cve": "CVE-2024-24785",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.21.8, 1.22.1",
+      "title": "golang: html/template: errors returned from MarshalJSON methods may break template escaping",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-24785"
+    },
+    {
+      "cve": "CVE-2024-24789",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.21.11, 1.22.4",
+      "title": "golang: archive/zip: Incorrect handling of certain ZIP files",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-24789"
+    },
+    {
+      "cve": "CVE-2024-24791",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.21.12, 1.22.5",
+      "title": "net/http: Denial of service due to improper 100-continue handling in net/http",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-24791"
+    },
+    {
+      "cve": "CVE-2024-34155",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.22.7, 1.23.1",
+      "title": "go/parser: golang: Calling any of the Parse functions containing deeply nested literals can cause a panic/stack exhaustion",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-34155"
+    },
+    {
+      "cve": "CVE-2024-34158",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.22.7, 1.23.1",
+      "title": "go/build/constraint: golang: Calling Parse on a \"// +build\" build tag line with deeply nested expressions can cause a panic due to stack exhaustion",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-34158"
+    },
+    {
+      "cve": "CVE-2024-45336",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.22.11, 1.23.5, 1.24.0-rc.2",
+      "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-45336"
+    },
+    {
+      "cve": "CVE-2025-0913",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.23.10, 1.24.4",
+      "title": "Inconsistent handling of O_CREATE|O_EXCL on Unix and Windows in os in syscall",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-0913"
+    },
+    {
+      "cve": "CVE-2025-22866",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.22.12, 1.23.6, 1.24.0-rc.3",
+      "title": "crypto/internal/nistec: golang: Timing sidechannel for P-256 on ppc64le in crypto/internal/nistec",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-22866"
+    },
+    {
+      "cve": "CVE-2025-22870",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.23.7, 1.24.1",
+      "title": "golang.org/x/net/proxy: golang.org/x/net/http/httpproxy: HTTP Proxy bypass using IPv6 Zone IDs in golang.org/x/net",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-22870"
+    },
+    {
+      "cve": "CVE-2025-22871",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.23.8, 1.24.2",
+      "title": "net/http: Request smuggling due to acceptance of invalid chunked data in net/http",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-22871"
+    },
+    {
+      "cve": "CVE-2025-22873",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.23.9, 1.24.3",
+      "title": "os: os: Information disclosure via path traversal using specially crafted filenames",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-22873"
+    },
+    {
+      "cve": "CVE-2025-4673",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.23.10, 1.24.4",
+      "title": "net/http: Sensitive headers not cleared on cross-origin redirect in net/http",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-4673"
+    },
+    {
+      "cve": "CVE-2025-47906",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.23.12, 1.24.6",
+      "title": "os/exec: Unexpected paths returned from LookPath in os/exec",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-47906"
+    },
+    {
+      "cve": "CVE-2025-47907",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.23.12, 1.24.6",
+      "title": "database/sql: Postgres Scan Race Condition",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-47907"
+    },
+    {
+      "cve": "CVE-2025-47912",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "net/url: Insufficient validation of bracketed IPv6 hostnames in net/url",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-47912"
+    },
+    {
+      "cve": "CVE-2025-58183",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "golang: archive/tar: Unbounded allocation when parsing GNU sparse map",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-58183"
+    },
+    {
+      "cve": "CVE-2025-58185",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "encoding/asn1: Parsing DER payload can cause memory exhaustion in encoding/asn1",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-58185"
+    },
+    {
+      "cve": "CVE-2025-58187",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.9, 1.25.3",
+      "title": "crypto/x509: Quadratic complexity when checking name constraints in crypto/x509",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-58187"
+    },
+    {
+      "cve": "CVE-2025-58188",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "crypto/x509: golang: Panic when validating certificates with DSA public keys in crypto/x509",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-58188"
+    },
+    {
+      "cve": "CVE-2025-58189",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "crypto/tls: go crypto/tls ALPN negotiation error contains attacker controlled information",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-58189"
+    },
+    {
+      "cve": "CVE-2025-61723",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "encoding/pem: Quadratic complexity when parsing some invalid inputs in encoding/pem",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-61723"
+    },
+    {
+      "cve": "CVE-2025-61724",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "net/textproto: Excessive CPU consumption in Reader.ReadResponse in net/textproto",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-61724"
+    },
+    {
+      "cve": "CVE-2025-61725",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "net/mail: Excessive CPU consumption in ParseAddress in net/mail",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-61725"
+    },
+    {
+      "cve": "CVE-2025-61727",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.11, 1.25.5",
+      "title": "golang: crypto/x509: excluded subdomain constraint does not restrict wildcard SANs",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-61727"
+    },
+    {
+      "cve": "CVE-2025-61728",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.12, 1.25.6",
+      "title": "golang: archive/zip: Excessive CPU consumption when building archive index in archive/zip",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-61728"
+    },
+    {
+      "cve": "CVE-2025-61730",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.24.12, 1.25.6",
+      "title": "crypto/tls: Handshake messages may be processed at the incorrect encryption level in crypto/tls",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-61730"
+    },
+    {
+      "cve": "CVE-2026-27142",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.8, 1.26.1",
+      "title": "html/template: URLs in meta content attribute actions are not escaped in html/template",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-27142"
+    },
+    {
+      "cve": "CVE-2026-32282",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.9, 1.26.2",
+      "title": "golang: internal/syscall/unix: Root.Chmod can follow symlinks out of the root",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-32282"
+    },
+    {
+      "cve": "CVE-2026-32288",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.9, 1.26.2",
+      "title": "archive/tar: golang: Go's archive/tar package: Denial of Service via maliciously-crafted archive",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-32288"
+    },
+    {
+      "cve": "CVE-2026-32289",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.9, 1.26.2",
+      "title": "html/template: golang: html/template: Cross-Site Scripting (XSS) via improper context and brace depth tracking in JS template literals",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-32289"
+    },
+    {
+      "cve": "CVE-2026-39823",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.10, 1.26.3",
+      "title": "html/template: golang: Go html/template: Cross-Site Scripting via improper URL escaping in meta tag content",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-39823"
+    },
+    {
+      "cve": "CVE-2026-39825",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.10, 1.26.3",
+      "title": "net/http/httputil: golang: net/http/httputil: ReverseProxy forwards hidden query parameters, potentially bypassing security controls",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-39825"
+    },
+    {
+      "cve": "CVE-2026-39826",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.10, 1.26.3",
+      "title": "html/template: golang: html/template: Cross-site scripting due to incorrect script tag escaping",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-39826"
+    },
+    {
+      "cve": "CVE-2026-42505",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.12, 1.26.5, 1.27.0-rc.2",
+      "title": "crypto/tls: golang: Go crypto/tls: Information disclosure in Encrypted Client Hello",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42505"
+    },
+    {
+      "cve": "CVE-2026-42507",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.25.11, 1.26.4",
+      "title": "net/textproto: golang: Golang net/textproto: Misleading error messages via input injection",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42507"
+    },
+    {
+      "cve": "CVE-2026-56866",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/http: golang: golang: Cross-user response poisoning via desynchronized HTTP CONNECT connections",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56866"
+    },
+    {
+      "cve": "CVE-2026-78659",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/http: golang.org/x/net/http2: golang: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78659"
+    },
+    {
+      "cve": "CVE-2026-78660",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/http: golang: golang.org/x/net/http2: net/http: HTTP response smuggling via malformed HTTP/2 framing headers",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78660"
+    },
+    {
+      "cve": "CVE-2026-78663",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: golang: flow control limit bypass via double refund in HTTP/2 server",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78663"
+    },
+    {
+      "cve": "CVE-2026-94439",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/http: golang: net/http: HTTP request smuggling via improper handling of HTTP/1 CONNECT responses",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-94439"
+    },
+    {
+      "cve": "CVE-2026-94440",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/textproto: mime/multipart: golang: golang: Denial of Service via memory limit bypass in multipart form parsing",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-94440"
+    },
+    {
+      "cve": "CVE-2026-94448",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "html/template: golang: golang: cross-site scripting via consecutive expressions in JavaScript template literals",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-94448"
+    },
+    {
+      "cve": "CVE-2026-97030",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "html/template: golang: html/template: Cross-site scripting via improper escaping of yield keyword",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-97030"
+    },
+    {
+      "cve": "CVE-2026-97032",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: net/http: Denial of Service via concurrent HPACK encoder modification",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-97032"
+    },
+    {
+      "cve": "CVE-2026-97054",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "MEDIUM",
+      "fixed": "1.26.11, 1.27.4",
+      "title": "net/http: golang: net/http: Denial of Service via race condition when handling oversized HTTP/1 requests",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-97054"
+    },
+    {
+      "cve": "CVE-2016-2781",
+      "pkg": "coreutils",
+      "version": "8.30-3",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "coreutils: Non-privileged session can escape to the parent session in chroot",
+      "kind": "os",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/bin/id"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2016-2781"
+    },
+    {
+      "cve": "CVE-2022-30629",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "LOW",
+      "fixed": "1.17.11, 1.18.3",
+      "title": "golang: crypto/tls: session tickets lack random ticket_age_add",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-30629"
+    },
+    {
+      "cve": "CVE-2024-45341",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "LOW",
+      "fixed": "1.22.11, 1.23.5, 1.24.0-rc.2",
+      "title": "golang: crypto/x509: crypto/x509: usage of IPv6 zone IDs can bypass URI name constraints",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-45341"
+    },
+    {
+      "cve": "CVE-2025-58186",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "LOW",
+      "fixed": "1.24.8, 1.25.2",
+      "title": "golang.org/net/http: Lack of limit when parsing cookies can cause memory exhaustion in net/http",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2025-58186"
+    },
+    {
+      "cve": "CVE-2026-27139",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "LOW",
+      "fixed": "1.25.8, 1.26.1",
+      "title": "os: FileInfo can escape from a Root in golang os module",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-27139"
+    },
+    {
+      "cve": "CVE-2026-56857",
+      "pkg": "stdlib",
+      "version": "v1.13.10",
+      "severity": "LOW",
+      "fixed": "1.26.9, 1.27.2",
+      "title": "os: golang: golang: Directory traversal via Windows junction handling",
+      "kind": "binary",
+      "tag": "EXECUTED",
+      "evidence": [
+        "/usr/local/bin/gosu"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56857"
+    },
+    {
+      "cve": "CVE-2021-33574",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "CRITICAL",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: mq_notify does not handle separately allocated thread attributes",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33574"
+    },
+    {
+      "cve": "CVE-2021-35942",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "CRITICAL",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Arbitrary read in wordexp()",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-35942"
+    },
+    {
+      "cve": "CVE-2022-23218",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "CRITICAL",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Stack-based buffer overflow in svcunix_create via long pathnames",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-23218"
+    },
+    {
+      "cve": "CVE-2022-23219",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "CRITICAL",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Stack-based buffer overflow in sunrpc clnt_create via a long pathname",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-23219"
+    },
+    {
+      "cve": "CVE-2021-3711",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "CRITICAL",
+      "fixed": "1.1.1d-0+deb10u7",
+      "title": "openssl: SM2 Decryption Buffer Overflow",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3711"
+    },
+    {
+      "cve": "CVE-2020-1751",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "glibc: array overflow in backtrace functions for powerpc",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-1751"
+    },
+    {
+      "cve": "CVE-2020-1752",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: use-after-free in glob() function when expanding ~user",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-1752"
+    },
+    {
+      "cve": "CVE-2020-6096",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: signed comparison vulnerability in the ARMv7 memcpy function",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-6096"
+    },
+    {
+      "cve": "CVE-2021-3326",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Assertion failure in ISO-2022-JP-3 gconv module related to combining characters",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3326"
+    },
+    {
+      "cve": "CVE-2021-3999",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Off-by-one buffer overflow/underflow in getcwd()",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3999"
+    },
+    {
+      "cve": "CVE-2024-2961",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u3",
+      "title": "glibc: Out of bounds write in iconv may lead to remote code execution",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-2961"
+    },
+    {
+      "cve": "CVE-2024-33599",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u4",
+      "title": "glibc: stack-based buffer overflow in netgroup cache",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-33599"
+    },
+    {
+      "cve": "CVE-2021-3712",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "HIGH",
+      "fixed": "1.1.1d-0+deb10u7",
+      "title": "openssl: Read buffer overruns processing ASN.1 strings",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3712"
+    },
+    {
+      "cve": "CVE-2022-0778",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "HIGH",
+      "fixed": "1.1.1d-0+deb10u8",
+      "title": "openssl: Infinite loop in BN_mod_sqrt() reachable when parsing certificates",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0778"
+    },
+    {
+      "cve": "CVE-2022-1292",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "HIGH",
+      "fixed": "1.1.1n-0+deb10u2",
+      "title": "openssl: c_rehash script allows command injection",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1292"
+    },
+    {
+      "cve": "CVE-2022-2068",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "HIGH",
+      "fixed": "1.1.1n-0+deb10u3",
+      "title": "openssl: the c_rehash script allows command injection",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-2068"
+    },
+    {
+      "cve": "CVE-2022-4450",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "HIGH",
+      "fixed": "1.1.1n-0+deb10u4",
+      "title": "openssl: double free after calling PEM_read_bio_ex",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-4450"
+    },
+    {
+      "cve": "CVE-2023-0215",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "HIGH",
+      "fixed": "1.1.1n-0+deb10u4",
+      "title": "openssl: use-after-free following BIO_new_NDEF",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-0215"
+    },
+    {
+      "cve": "CVE-2023-0286",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "HIGH",
+      "fixed": "1.1.1n-0+deb10u4",
+      "title": "openssl: X.400 address type confusion in X.509 GeneralName",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-0286"
+    },
+    {
+      "cve": "CVE-2023-0464",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "HIGH",
+      "fixed": "1.1.1n-0+deb10u5",
+      "title": "openssl: Denial of service by excessive resource usage in verifying X509 policy constraints",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-0464"
+    },
+    {
+      "cve": "CVE-2016-10228",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: iconv program can hang when invoked with the -c option",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2016-10228"
+    },
+    {
+      "cve": "CVE-2019-25013",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: buffer over-read in iconv when processing invalid multi-byte input sequences in the EUC-KR encoding",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-25013"
+    },
+    {
+      "cve": "CVE-2020-10029",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: stack corruption from crafted input in cosl, sinl, sincosl, and tanl functions",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-10029"
+    },
+    {
+      "cve": "CVE-2020-27618",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: iconv when processing invalid multi-byte input sequences fails to advance the input state, which could result in an infinite loop",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-27618"
+    },
+    {
+      "cve": "CVE-2023-4806",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "glibc: potential use-after-free in getaddrinfo()",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-4806"
+    },
+    {
+      "cve": "CVE-2023-4813",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "glibc: potential use-after-free in gaih_inet()",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-4813"
+    },
+    {
+      "cve": "CVE-2024-33600",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u4",
+      "title": "glibc: null pointer dereferences after failed netgroup cache insertion",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-33600"
+    },
+    {
+      "cve": "CVE-2020-14155",
+      "pkg": "libpcre3",
+      "version": "2:8.39-12",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "pcre: Integer overflow when parsing callout numeric arguments",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libpcre.so.3.13.3"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-14155"
+    },
+    {
+      "cve": "CVE-2021-3449",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1d-0+deb10u6",
+      "title": "openssl: NULL pointer dereference in signature_algorithms processing",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3449"
+    },
+    {
+      "cve": "CVE-2021-4160",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1d-0+deb10u8",
+      "title": "openssl: Carry propagation bug in the MIPS32 and MIPS64 squaring procedure",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-4160"
+    },
+    {
+      "cve": "CVE-2022-2097",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1n-0+deb10u4",
+      "title": "openssl: AES OCB fails to encrypt some bytes",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-2097"
+    },
+    {
+      "cve": "CVE-2022-4304",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1n-0+deb10u4",
+      "title": "openssl: timing attack in RSA Decryption implementation",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-4304"
+    },
+    {
+      "cve": "CVE-2023-0465",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1n-0+deb10u5",
+      "title": "openssl: Invalid certificate policies in leaf certificates are silently ignored",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-0465"
+    },
+    {
+      "cve": "CVE-2023-0466",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1n-0+deb10u5",
+      "title": "openssl: Certificate policy check not enabled",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-0466"
+    },
+    {
+      "cve": "CVE-2023-2650",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1n-0+deb10u5",
+      "title": "openssl: Possible DoS translating ASN.1 object identifiers",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-2650"
+    },
+    {
+      "cve": "CVE-2023-3446",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1n-0+deb10u6",
+      "title": "openssl: Excessive time spent checking DH keys and parameters",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-3446"
+    },
+    {
+      "cve": "CVE-2023-3817",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "1.1.1n-0+deb10u6",
+      "title": "OpenSSL: Excessive time spent checking DH q parameter value",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-3817"
+    },
+    {
+      "cve": "CVE-2023-5678",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "openssl: Generating excessively long X9.42 DH keys or checking excessively long X9.42 DH keys or parameters may be very slow",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-5678"
+    },
+    {
+      "cve": "CVE-2024-0727",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "openssl: denial of service via null dereference",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-0727"
+    },
+    {
+      "cve": "CVE-2019-19126",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "LOW",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: LD_PREFER_MAP_32BIT_EXEC not ignored in setuid binaries",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-19126"
+    },
+    {
+      "cve": "CVE-2021-27645",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "LOW",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Use-after-free in addgetnetgrentX function in netgroupcache.c",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-27645"
+    },
+    {
+      "cve": "CVE-2024-33601",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "LOW",
+      "fixed": "2.28-10+deb10u4",
+      "title": "glibc: netgroup cache may terminate daemon on memory allocation failure",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-33601"
+    },
+    {
+      "cve": "CVE-2024-33602",
+      "pkg": "libc6",
+      "version": "2.28-10",
+      "severity": "LOW",
+      "fixed": "2.28-10+deb10u4",
+      "title": "glibc: netgroup cache assumes NSS callback uses in-buffer strings",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/lib/x86_64-linux-gnu/libc-2.28.so",
+        "/lib/x86_64-linux-gnu/libdl-2.28.so",
+        "/lib/x86_64-linux-gnu/libm-2.28.so",
+        "/lib/x86_64-linux-gnu/libnss_files-2.28.so",
+        "/lib/x86_64-linux-gnu/libpthread-2.28.so"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-33602"
+    },
+    {
+      "cve": "CVE-2024-2511",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "openssl: Unbounded memory growth with session handling in TLSv1.3",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-2511"
+    },
+    {
+      "cve": "CVE-2024-4741",
+      "pkg": "libssl1.1",
+      "version": "1.1.1d-0+deb10u5",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "openssl: Use After Free with SSL_free_buffers",
+      "kind": "os",
+      "tag": "LOADED",
+      "evidence": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+      ],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-4741"
+    },
+    {
+      "cve": "CVE-2022-1664",
+      "pkg": "dpkg",
+      "version": "1.19.7",
+      "severity": "CRITICAL",
+      "fixed": "1.19.8",
+      "title": "Dpkg::Source::Archive in dpkg, the Debian package management system, b ...",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1664"
+    },
+    {
+      "cve": "CVE-2021-33574",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "CRITICAL",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: mq_notify does not handle separately allocated thread attributes",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33574"
+    },
+    {
+      "cve": "CVE-2021-35942",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "CRITICAL",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Arbitrary read in wordexp()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-35942"
+    },
+    {
+      "cve": "CVE-2022-23218",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "CRITICAL",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Stack-based buffer overflow in svcunix_create via long pathnames",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-23218"
+    },
+    {
+      "cve": "CVE-2022-23219",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "CRITICAL",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Stack-based buffer overflow in sunrpc clnt_create via a long pathname",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-23219"
+    },
+    {
+      "cve": "CVE-2019-8457",
+      "pkg": "libdb5.3",
+      "version": "5.3.28+dfsg1-0.5",
+      "severity": "CRITICAL",
+      "fixed": "",
+      "title": "sqlite: heap out-of-bound read in function rtreenode()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-8457"
+    },
+    {
+      "cve": "CVE-2021-20231",
+      "pkg": "libgnutls30",
+      "version": "3.6.7-4+deb10u6",
+      "severity": "CRITICAL",
+      "fixed": "3.6.7-4+deb10u7",
+      "title": "gnutls: Use after free in client key_share extension",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-20231"
+    },
+    {
+      "cve": "CVE-2021-20232",
+      "pkg": "libgnutls30",
+      "version": "3.6.7-4+deb10u6",
+      "severity": "CRITICAL",
+      "fixed": "3.6.7-4+deb10u7",
+      "title": "gnutls: Use after free in client_send_params in lib/ext/pre_shared_key.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-20232"
+    },
+    {
+      "cve": "CVE-2021-3520",
+      "pkg": "liblz4-1",
+      "version": "1.8.3-1",
+      "severity": "CRITICAL",
+      "fixed": "1.8.3-1+deb10u1",
+      "title": "lz4: memory corruption due to an integer overflow bug caused by memmove argument",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3520"
+    },
+    {
+      "cve": "CVE-2021-46848",
+      "pkg": "libtasn1-6",
+      "version": "4.13-3",
+      "severity": "CRITICAL",
+      "fixed": "4.13-3+deb10u1",
+      "title": "libtasn1: Out-of-bound access in ETYPE_OK",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-46848"
+    },
+    {
+      "cve": "CVE-2022-37434",
+      "pkg": "zlib1g",
+      "version": "1:1.2.11.dfsg-1",
+      "severity": "CRITICAL",
+      "fixed": "1:1.2.11.dfsg-1+deb10u2",
+      "title": "zlib: heap-based buffer over-read and overflow in inflate() in inflate.c via a large gzip header extra field",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-37434"
+    },
+    {
+      "cve": "CVE-2023-45853",
+      "pkg": "zlib1g",
+      "version": "1:1.2.11.dfsg-1",
+      "severity": "CRITICAL",
+      "fixed": "",
+      "title": "zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-45853"
+    },
+    {
+      "cve": "CVE-2022-1304",
+      "pkg": "e2fsprogs",
+      "version": "1.44.5-1+deb10u3",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "e2fsprogs: out-of-bounds read/write via crafted filesystem",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1304"
+    },
+    {
+      "cve": "CVE-2018-12886",
+      "pkg": "gcc-8-base",
+      "version": "8.3.0-6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "gcc: spilling of stack protection address in cfgexpand.c and function.c leads to stack-overflow protection bypass",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2018-12886"
+    },
+    {
+      "cve": "CVE-2019-15847",
+      "pkg": "gcc-8-base",
+      "version": "8.3.0-6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "gcc: POWER9 \"DARN\" RNG intrinsic produces repeated output",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-15847"
+    },
+    {
+      "cve": "CVE-2022-1271",
+      "pkg": "gzip",
+      "version": "1.9-3",
+      "severity": "HIGH",
+      "fixed": "1.9-3+deb10u1",
+      "title": "gzip: arbitrary-file-write vulnerability",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1271"
+    },
+    {
+      "cve": "CVE-2020-1751",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "glibc: array overflow in backtrace functions for powerpc",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-1751"
+    },
+    {
+      "cve": "CVE-2020-1752",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: use-after-free in glob() function when expanding ~user",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-1752"
+    },
+    {
+      "cve": "CVE-2020-6096",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: signed comparison vulnerability in the ARMv7 memcpy function",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-6096"
+    },
+    {
+      "cve": "CVE-2021-3326",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Assertion failure in ISO-2022-JP-3 gconv module related to combining characters",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3326"
+    },
+    {
+      "cve": "CVE-2021-3999",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Off-by-one buffer overflow/underflow in getcwd()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3999"
+    },
+    {
+      "cve": "CVE-2024-2961",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u3",
+      "title": "glibc: Out of bounds write in iconv may lead to remote code execution",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-2961"
+    },
+    {
+      "cve": "CVE-2024-33599",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "HIGH",
+      "fixed": "2.28-10+deb10u4",
+      "title": "glibc: stack-based buffer overflow in netgroup cache",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-33599"
+    },
+    {
+      "cve": "CVE-2022-1304",
+      "pkg": "libcom-err2",
+      "version": "1.44.5-1+deb10u3",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "e2fsprogs: out-of-bounds read/write via crafted filesystem",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1304"
+    },
+    {
+      "cve": "CVE-2022-1304",
+      "pkg": "libext2fs2",
+      "version": "1.44.5-1+deb10u3",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "e2fsprogs: out-of-bounds read/write via crafted filesystem",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1304"
+    },
+    {
+      "cve": "CVE-2018-12886",
+      "pkg": "libgcc1",
+      "version": "1:8.3.0-6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "gcc: spilling of stack protection address in cfgexpand.c and function.c leads to stack-overflow protection bypass",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2018-12886"
+    },
+    {
+      "cve": "CVE-2019-15847",
+      "pkg": "libgcc1",
+      "version": "1:8.3.0-6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "gcc: POWER9 \"DARN\" RNG intrinsic produces repeated output",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-15847"
+    },
+    {
+      "cve": "CVE-2021-33560",
+      "pkg": "libgcrypt20",
+      "version": "1.8.4-5",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "libgcrypt: mishandles ElGamal encryption because it lacks exponent blinding to address a side-channel attack against mpi_powm",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33560"
+    },
+    {
+      "cve": "CVE-2021-43618",
+      "pkg": "libgmp10",
+      "version": "2:6.1.2+dfsg-4",
+      "severity": "HIGH",
+      "fixed": "2:6.1.2+dfsg-4+deb10u1",
+      "title": "gmp: Integer overflow and resultant buffer overflow via crafted input",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-43618"
+    },
+    {
+      "cve": "CVE-2020-24659",
+      "pkg": "libgnutls30",
+      "version": "3.6.7-4+deb10u6",
+      "severity": "HIGH",
+      "fixed": "3.6.7-4+deb10u7",
+      "title": "gnutls: Heap buffer overflow in handshake with no_renegotiation alert sent",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-24659"
+    },
+    {
+      "cve": "CVE-2022-2509",
+      "pkg": "libgnutls30",
+      "version": "3.6.7-4+deb10u6",
+      "severity": "HIGH",
+      "fixed": "3.6.7-4+deb10u9",
+      "title": "gnutls: Double free during gnutls_pkcs7_verify",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-2509"
+    },
+    {
+      "cve": "CVE-2023-0361",
+      "pkg": "libgnutls30",
+      "version": "3.6.7-4+deb10u6",
+      "severity": "HIGH",
+      "fixed": "3.6.7-4+deb10u10",
+      "title": "gnutls: timing side-channel in the TLS RSA key exchange code",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-0361"
+    },
+    {
+      "cve": "CVE-2024-0553",
+      "pkg": "libgnutls30",
+      "version": "3.6.7-4+deb10u6",
+      "severity": "HIGH",
+      "fixed": "3.6.7-4+deb10u12",
+      "title": "gnutls: incomplete fix for CVE-2023-5981",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-0553"
+    },
+    {
+      "cve": "CVE-2021-20305",
+      "pkg": "libhogweed4",
+      "version": "3.4.1-1",
+      "severity": "HIGH",
+      "fixed": "3.4.1-1+deb10u1",
+      "title": "nettle: Out of bounds memory access in signature verification",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-20305"
+    },
+    {
+      "cve": "CVE-2021-3580",
+      "pkg": "libhogweed4",
+      "version": "3.4.1-1",
+      "severity": "HIGH",
+      "fixed": "3.4.1-1+deb10u1",
+      "title": "nettle: Remote crash in RSA decryption via manipulated ciphertext",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3580"
+    },
+    {
+      "cve": "CVE-2019-12290",
+      "pkg": "libidn2-0",
+      "version": "2.0.5-1+deb10u1",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "GNU libidn2 before 2.2.0 fails to perform the roundtrip checks specifi ...",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-12290"
+    },
+    {
+      "cve": "CVE-2022-1271",
+      "pkg": "liblzma5",
+      "version": "5.2.4-1",
+      "severity": "HIGH",
+      "fixed": "5.2.4-1+deb10u1",
+      "title": "gzip: arbitrary-file-write vulnerability",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1271"
+    },
+    {
+      "cve": "CVE-2021-39537",
+      "pkg": "libncursesw6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u5",
+      "title": "ncurses: heap-based buffer overflow in _nc_captoinfo() in captoinfo.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-39537"
+    },
+    {
+      "cve": "CVE-2022-29458",
+      "pkg": "libncursesw6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u3",
+      "title": "ncurses: segfaulting OOB read",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-29458"
+    },
+    {
+      "cve": "CVE-2023-29491",
+      "pkg": "libncursesw6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u5",
+      "title": "ncurses: Local users can trigger security-relevant memory corruption via malformed data",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29491"
+    },
+    {
+      "cve": "CVE-2021-20305",
+      "pkg": "libnettle6",
+      "version": "3.4.1-1",
+      "severity": "HIGH",
+      "fixed": "3.4.1-1+deb10u1",
+      "title": "nettle: Out of bounds memory access in signature verification",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-20305"
+    },
+    {
+      "cve": "CVE-2021-3580",
+      "pkg": "libnettle6",
+      "version": "3.4.1-1",
+      "severity": "HIGH",
+      "fixed": "3.4.1-1+deb10u1",
+      "title": "nettle: Remote crash in RSA decryption via manipulated ciphertext",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3580"
+    },
+    {
+      "cve": "CVE-2022-1304",
+      "pkg": "libss2",
+      "version": "1.44.5-1+deb10u3",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "e2fsprogs: out-of-bounds read/write via crafted filesystem",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-1304"
+    },
+    {
+      "cve": "CVE-2018-12886",
+      "pkg": "libstdc++6",
+      "version": "8.3.0-6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "gcc: spilling of stack protection address in cfgexpand.c and function.c leads to stack-overflow protection bypass",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2018-12886"
+    },
+    {
+      "cve": "CVE-2019-15847",
+      "pkg": "libstdc++6",
+      "version": "8.3.0-6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "gcc: POWER9 \"DARN\" RNG intrinsic produces repeated output",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-15847"
+    },
+    {
+      "cve": "CVE-2019-3843",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "systemd: services with DynamicUser can create SUID/SGID binaries",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-3843"
+    },
+    {
+      "cve": "CVE-2019-3844",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "systemd: services with DynamicUser can get new privileges and create SGID binaries",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-3844"
+    },
+    {
+      "cve": "CVE-2023-26604",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "241-7~deb10u9",
+      "title": "systemd: privilege escalation via the less pager",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-26604"
+    },
+    {
+      "cve": "CVE-2023-50387",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "bind9: KeyTrap - Extreme CPU consumption in DNSSEC validator",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-50387"
+    },
+    {
+      "cve": "CVE-2023-50868",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "bind9: Preparing an NSEC3 closest encloser proof can exhaust CPU resources",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-50868"
+    },
+    {
+      "cve": "CVE-2021-39537",
+      "pkg": "libtinfo6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u5",
+      "title": "ncurses: heap-based buffer overflow in _nc_captoinfo() in captoinfo.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-39537"
+    },
+    {
+      "cve": "CVE-2022-29458",
+      "pkg": "libtinfo6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u3",
+      "title": "ncurses: segfaulting OOB read",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-29458"
+    },
+    {
+      "cve": "CVE-2023-29491",
+      "pkg": "libtinfo6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u5",
+      "title": "ncurses: Local users can trigger security-relevant memory corruption via malformed data",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29491"
+    },
+    {
+      "cve": "CVE-2019-3843",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "systemd: services with DynamicUser can create SUID/SGID binaries",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-3843"
+    },
+    {
+      "cve": "CVE-2019-3844",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "systemd: services with DynamicUser can get new privileges and create SGID binaries",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-3844"
+    },
+    {
+      "cve": "CVE-2023-26604",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "241-7~deb10u9",
+      "title": "systemd: privilege escalation via the less pager",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-26604"
+    },
+    {
+      "cve": "CVE-2023-50387",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "bind9: KeyTrap - Extreme CPU consumption in DNSSEC validator",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-50387"
+    },
+    {
+      "cve": "CVE-2023-50868",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "bind9: Preparing an NSEC3 closest encloser proof can exhaust CPU resources",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-50868"
+    },
+    {
+      "cve": "CVE-2021-39537",
+      "pkg": "ncurses-base",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u5",
+      "title": "ncurses: heap-based buffer overflow in _nc_captoinfo() in captoinfo.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-39537"
+    },
+    {
+      "cve": "CVE-2022-29458",
+      "pkg": "ncurses-base",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u3",
+      "title": "ncurses: segfaulting OOB read",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-29458"
+    },
+    {
+      "cve": "CVE-2023-29491",
+      "pkg": "ncurses-base",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u5",
+      "title": "ncurses: Local users can trigger security-relevant memory corruption via malformed data",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29491"
+    },
+    {
+      "cve": "CVE-2021-39537",
+      "pkg": "ncurses-bin",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u5",
+      "title": "ncurses: heap-based buffer overflow in _nc_captoinfo() in captoinfo.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-39537"
+    },
+    {
+      "cve": "CVE-2022-29458",
+      "pkg": "ncurses-bin",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u3",
+      "title": "ncurses: segfaulting OOB read",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-29458"
+    },
+    {
+      "cve": "CVE-2023-29491",
+      "pkg": "ncurses-bin",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "HIGH",
+      "fixed": "6.1+20181013-2+deb10u5",
+      "title": "ncurses: Local users can trigger security-relevant memory corruption via malformed data",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29491"
+    },
+    {
+      "cve": "CVE-2020-16156",
+      "pkg": "perl-base",
+      "version": "5.28.1-6+deb10u1",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "perl-CPAN: Bypass of verification of signatures in CHECKSUMS files",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-16156"
+    },
+    {
+      "cve": "CVE-2023-31484",
+      "pkg": "perl-base",
+      "version": "5.28.1-6+deb10u1",
+      "severity": "HIGH",
+      "fixed": "",
+      "title": "perl: CPAN.pm does not verify TLS certificates when downloading distributions over HTTPS",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-31484"
+    },
+    {
+      "cve": "CVE-2018-25032",
+      "pkg": "zlib1g",
+      "version": "1:1.2.11.dfsg-1",
+      "severity": "HIGH",
+      "fixed": "1:1.2.11.dfsg-1+deb10u1",
+      "title": "zlib: A flaw found in zlib when compressing (not decompressing) certain inputs",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2018-25032"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "bsdutils",
+      "version": "1:2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "fdisk",
+      "version": "2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2022-34903",
+      "pkg": "gpgv",
+      "version": "2.2.12-1+deb10u1",
+      "severity": "MEDIUM",
+      "fixed": "2.2.12-1+deb10u2",
+      "title": "gpg: Signature spoofing via status line injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-34903"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "libblkid1",
+      "version": "2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2016-10228",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: iconv program can hang when invoked with the -c option",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2016-10228"
+    },
+    {
+      "cve": "CVE-2019-25013",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: buffer over-read in iconv when processing invalid multi-byte input sequences in the EUC-KR encoding",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-25013"
+    },
+    {
+      "cve": "CVE-2020-10029",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: stack corruption from crafted input in cosl, sinl, sincosl, and tanl functions",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-10029"
+    },
+    {
+      "cve": "CVE-2020-27618",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: iconv when processing invalid multi-byte input sequences fails to advance the input state, which could result in an infinite loop",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-27618"
+    },
+    {
+      "cve": "CVE-2023-4806",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "glibc: potential use-after-free in getaddrinfo()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-4806"
+    },
+    {
+      "cve": "CVE-2023-4813",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "glibc: potential use-after-free in gaih_inet()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-4813"
+    },
+    {
+      "cve": "CVE-2024-33600",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "MEDIUM",
+      "fixed": "2.28-10+deb10u4",
+      "title": "glibc: null pointer dereferences after failed netgroup cache insertion",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-33600"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "libfdisk1",
+      "version": "2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2019-13627",
+      "pkg": "libgcrypt20",
+      "version": "1.8.4-5",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "libgcrypt: ECDSA timing attack allowing private key leak",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-13627"
+    },
+    {
+      "cve": "CVE-2021-40528",
+      "pkg": "libgcrypt20",
+      "version": "1.8.4-5",
+      "severity": "MEDIUM",
+      "fixed": "1.8.4-5+deb10u1",
+      "title": "libgcrypt: ElGamal implementation allows plaintext recovery",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-40528"
+    },
+    {
+      "cve": "CVE-2021-4209",
+      "pkg": "libgnutls30",
+      "version": "3.6.7-4+deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "3.6.7-4+deb10u9",
+      "title": "GnuTLS: Null pointer dereference in MD_UPDATE",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-4209"
+    },
+    {
+      "cve": "CVE-2023-5981",
+      "pkg": "libgnutls30",
+      "version": "3.6.7-4+deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "3.6.7-4+deb10u11",
+      "title": "gnutls: timing side-channel in the RSA-PSK authentication",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-5981"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "libmount1",
+      "version": "2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2020-19189",
+      "pkg": "libncursesw6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "MEDIUM",
+      "fixed": "6.1+20181013-2+deb10u4",
+      "title": "ncurses: Heap buffer overflow in postprocess_terminfo function in tinfo/parse_entry.c:997",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-19189"
+    },
+    {
+      "cve": "CVE-2023-50495",
+      "pkg": "libncursesw6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "ncurses: segmentation fault via _nc_wrap_entry()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-50495"
+    },
+    {
+      "cve": "CVE-2024-22365",
+      "pkg": "libpam-modules",
+      "version": "1.3.1-5",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "pam: allowing unprivileged user to block another user namespace",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-22365"
+    },
+    {
+      "cve": "CVE-2024-22365",
+      "pkg": "libpam-modules-bin",
+      "version": "1.3.1-5",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "pam: allowing unprivileged user to block another user namespace",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-22365"
+    },
+    {
+      "cve": "CVE-2024-22365",
+      "pkg": "libpam-runtime",
+      "version": "1.3.1-5",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "pam: allowing unprivileged user to block another user namespace",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-22365"
+    },
+    {
+      "cve": "CVE-2024-22365",
+      "pkg": "libpam0g",
+      "version": "1.3.1-5",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "pam: allowing unprivileged user to block another user namespace",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-22365"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "libsmartcols1",
+      "version": "2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2021-33910",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "241-7~deb10u8",
+      "title": "systemd: uncontrolled allocation on the stack in function unit_name_path_escape leads to crash",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33910"
+    },
+    {
+      "cve": "CVE-2021-3997",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "systemd: Uncontrolled recursion in systemd-tmpfiles when removing files",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3997"
+    },
+    {
+      "cve": "CVE-2022-3821",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "241-7~deb10u10",
+      "title": "systemd: buffer overrun in format_timespan() function",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-3821"
+    },
+    {
+      "cve": "CVE-2022-4415",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "systemd: local information leak due to systemd-coredump not respecting fs.suid_dumpable kernel setting",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-4415"
+    },
+    {
+      "cve": "CVE-2023-7008",
+      "pkg": "libsystemd0",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "systemd-resolved: Unsigned name response in signed zone is not refused when DNSSEC=yes",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-7008"
+    },
+    {
+      "cve": "CVE-2020-19189",
+      "pkg": "libtinfo6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "MEDIUM",
+      "fixed": "6.1+20181013-2+deb10u4",
+      "title": "ncurses: Heap buffer overflow in postprocess_terminfo function in tinfo/parse_entry.c:997",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-19189"
+    },
+    {
+      "cve": "CVE-2023-50495",
+      "pkg": "libtinfo6",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "ncurses: segmentation fault via _nc_wrap_entry()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-50495"
+    },
+    {
+      "cve": "CVE-2021-33910",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "241-7~deb10u8",
+      "title": "systemd: uncontrolled allocation on the stack in function unit_name_path_escape leads to crash",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-33910"
+    },
+    {
+      "cve": "CVE-2021-3997",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "systemd: Uncontrolled recursion in systemd-tmpfiles when removing files",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-3997"
+    },
+    {
+      "cve": "CVE-2022-3821",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "241-7~deb10u10",
+      "title": "systemd: buffer overrun in format_timespan() function",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-3821"
+    },
+    {
+      "cve": "CVE-2022-4415",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "systemd: local information leak due to systemd-coredump not respecting fs.suid_dumpable kernel setting",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2022-4415"
+    },
+    {
+      "cve": "CVE-2023-7008",
+      "pkg": "libudev1",
+      "version": "241-7~deb10u6",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "systemd-resolved: Unsigned name response in signed zone is not refused when DNSSEC=yes",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-7008"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "libuuid1",
+      "version": "2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2021-24031",
+      "pkg": "libzstd1",
+      "version": "1.3.8+dfsg-3",
+      "severity": "MEDIUM",
+      "fixed": "1.3.8+dfsg-3+deb10u1",
+      "title": "zstd: adds read permissions to files while being compressed or uncompressed",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-24031"
+    },
+    {
+      "cve": "CVE-2021-24032",
+      "pkg": "libzstd1",
+      "version": "1.3.8+dfsg-3",
+      "severity": "MEDIUM",
+      "fixed": "1.3.8+dfsg-3+deb10u2",
+      "title": "zstd: Race condition allows attacker to access world-readable destination file",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-24032"
+    },
+    {
+      "cve": "CVE-2023-4641",
+      "pkg": "login",
+      "version": "1:4.5-1.1",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "shadow-utils: possible password leak during passwd(1) change",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-4641"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "mount",
+      "version": "2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2020-19189",
+      "pkg": "ncurses-base",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "MEDIUM",
+      "fixed": "6.1+20181013-2+deb10u4",
+      "title": "ncurses: Heap buffer overflow in postprocess_terminfo function in tinfo/parse_entry.c:997",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-19189"
+    },
+    {
+      "cve": "CVE-2023-50495",
+      "pkg": "ncurses-base",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "ncurses: segmentation fault via _nc_wrap_entry()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-50495"
+    },
+    {
+      "cve": "CVE-2020-19189",
+      "pkg": "ncurses-bin",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "MEDIUM",
+      "fixed": "6.1+20181013-2+deb10u4",
+      "title": "ncurses: Heap buffer overflow in postprocess_terminfo function in tinfo/parse_entry.c:997",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2020-19189"
+    },
+    {
+      "cve": "CVE-2023-50495",
+      "pkg": "ncurses-bin",
+      "version": "6.1+20181013-2+deb10u2",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "ncurses: segmentation fault via _nc_wrap_entry()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-50495"
+    },
+    {
+      "cve": "CVE-2023-4641",
+      "pkg": "passwd",
+      "version": "1:4.5-1.1",
+      "severity": "MEDIUM",
+      "fixed": "",
+      "title": "shadow-utils: possible password leak during passwd(1) change",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-4641"
+    },
+    {
+      "cve": "CVE-2021-37600",
+      "pkg": "util-linux",
+      "version": "2.33.1-0.1",
+      "severity": "MEDIUM",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-37600"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "bsdutils",
+      "version": "1:2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "fdisk",
+      "version": "2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "CVE-2019-14855",
+      "pkg": "gpgv",
+      "version": "2.2.12-1+deb10u1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "gnupg2: OpenPGP Key Certification Forgeries with SHA-1",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-14855"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "libblkid1",
+      "version": "2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "CVE-2019-19126",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "LOW",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: LD_PREFER_MAP_32BIT_EXEC not ignored in setuid binaries",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-19126"
+    },
+    {
+      "cve": "CVE-2021-27645",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "LOW",
+      "fixed": "2.28-10+deb10u2",
+      "title": "glibc: Use-after-free in addgetnetgrentX function in netgroupcache.c",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-27645"
+    },
+    {
+      "cve": "CVE-2024-33601",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "LOW",
+      "fixed": "2.28-10+deb10u4",
+      "title": "glibc: netgroup cache may terminate daemon on memory allocation failure",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-33601"
+    },
+    {
+      "cve": "CVE-2024-33602",
+      "pkg": "libc-bin",
+      "version": "2.28-10",
+      "severity": "LOW",
+      "fixed": "2.28-10+deb10u4",
+      "title": "glibc: netgroup cache assumes NSS callback uses in-buffer strings",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-33602"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "libfdisk1",
+      "version": "2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "CVE-2019-17543",
+      "pkg": "liblz4-1",
+      "version": "1.8.3-1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "lz4: heap-based buffer overflow in LZ4_write32",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2019-17543"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "libmount1",
+      "version": "2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "CVE-2021-36084",
+      "pkg": "libsepol1",
+      "version": "2.8-1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "libsepol: use-after-free in __cil_verify_classperms()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-36084"
+    },
+    {
+      "cve": "CVE-2021-36085",
+      "pkg": "libsepol1",
+      "version": "2.8-1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "libsepol: use-after-free in __cil_verify_classperms()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-36085"
+    },
+    {
+      "cve": "CVE-2021-36086",
+      "pkg": "libsepol1",
+      "version": "2.8-1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "libsepol: use-after-free in cil_reset_classpermission()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-36086"
+    },
+    {
+      "cve": "CVE-2021-36087",
+      "pkg": "libsepol1",
+      "version": "2.8-1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "libsepol: heap-based buffer overflow in ebitmap_match_any()",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2021-36087"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "libsmartcols1",
+      "version": "2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "libuuid1",
+      "version": "2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "CVE-2018-7169",
+      "pkg": "login",
+      "version": "1:4.5-1.1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "shadow-utils: newgidmap allows unprivileged user to drop supplementary groups potentially allowing privilege escalation",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2018-7169"
+    },
+    {
+      "cve": "CVE-2023-29383",
+      "pkg": "login",
+      "version": "1:4.5-1.1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "shadow: Improper input validation in shadow-utils package utility chfn",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29383"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "mount",
+      "version": "2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "CVE-2018-7169",
+      "pkg": "passwd",
+      "version": "1:4.5-1.1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "shadow-utils: newgidmap allows unprivileged user to drop supplementary groups potentially allowing privilege escalation",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2018-7169"
+    },
+    {
+      "cve": "CVE-2023-29383",
+      "pkg": "passwd",
+      "version": "1:4.5-1.1",
+      "severity": "LOW",
+      "fixed": "",
+      "title": "shadow: Improper input validation in shadow-utils package utility chfn",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-29383"
+    },
+    {
+      "cve": "CVE-2023-39804",
+      "pkg": "tar",
+      "version": "1.30+dfsg-6",
+      "severity": "LOW",
+      "fixed": "1.30+dfsg-6+deb10u1",
+      "title": "tar: Incorrectly handled extension attributes in PAX archives can lead to a crash",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2023-39804"
+    },
+    {
+      "cve": "CVE-2024-28085",
+      "pkg": "util-linux",
+      "version": "2.33.1-0.1",
+      "severity": "LOW",
+      "fixed": "2.33.1-0.1+deb10u1",
+      "title": "util-linux: CVE-2024-28085: wall: escape sequence injection",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": "https://avd.aquasec.com/nvd/cve-2024-28085"
+    },
+    {
+      "cve": "DLA-3482-1",
+      "pkg": "debian-archive-keyring",
+      "version": "2019.1",
+      "severity": "UNKNOWN",
+      "fixed": "2019.1+deb10u2",
+      "title": "debian-archive-keyring - security update",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": ""
+    },
+    {
+      "cve": "DLA-3112-1",
+      "pkg": "libbz2-1.0",
+      "version": "1.0.6-9.2~deb10u1",
+      "severity": "UNKNOWN",
+      "fixed": "1.0.6-9.2~deb10u2",
+      "title": "bzip2 - bugfix update",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": ""
+    },
+    {
+      "cve": "DLA-3134-1",
+      "pkg": "tzdata",
+      "version": "2021a-0+deb10u1",
+      "severity": "UNKNOWN",
+      "fixed": "2021a-0+deb10u7",
+      "title": "tzdata - new timezone database",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": ""
+    },
+    {
+      "cve": "DLA-3161-1",
+      "pkg": "tzdata",
+      "version": "2021a-0+deb10u1",
+      "severity": "UNKNOWN",
+      "fixed": "2021a-0+deb10u8",
+      "title": "tzdata - new timezone database",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": ""
+    },
+    {
+      "cve": "DLA-3366-1",
+      "pkg": "tzdata",
+      "version": "2021a-0+deb10u1",
+      "severity": "UNKNOWN",
+      "fixed": "2021a-0+deb10u10",
+      "title": "tzdata - new timezone database",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": ""
+    },
+    {
+      "cve": "DLA-3412-1",
+      "pkg": "tzdata",
+      "version": "2021a-0+deb10u1",
+      "severity": "UNKNOWN",
+      "fixed": "2021a-0+deb10u11",
+      "title": "tzdata - new timezone database",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": ""
+    },
+    {
+      "cve": "DLA-3684-1",
+      "pkg": "tzdata",
+      "version": "2021a-0+deb10u1",
+      "severity": "UNKNOWN",
+      "fixed": "2021a-0+deb10u12",
+      "title": "tzdata - new timezone database",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": ""
+    },
+    {
+      "cve": "DLA-3788-1",
+      "pkg": "tzdata",
+      "version": "2021a-0+deb10u1",
+      "severity": "UNKNOWN",
+      "fixed": "2024a-0+deb10u1",
+      "title": "tzdata - new timezone database",
+      "kind": "os",
+      "tag": "DORMANT",
+      "evidence": [],
+      "url": ""
+    }
+  ]
+}
