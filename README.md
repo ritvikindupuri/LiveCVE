@@ -32,7 +32,7 @@ It works in three steps:
 
 **Companion project.** LiveCVE pairs with [OriginTrace](https://github.com/ritvikindupuri/OriginTrace_DevSecOps). OriginTrace maps eBPF runtime events to sinks in your own source code to triage SAST findings; LiveCVE maps them to third-party image packages to triage SCA and image scanner findings.
 
-**The honest limit.** LiveCVE works at the file level. LOADED means the library was in memory, not that the vulnerable function inside it was called. DORMANT only covers the workload you ran during the watch window. LiveCVE never claims more than that.
+**The honest limit.** LiveCVE works at the file level. LOADED means the library was in memory, not that the vulnerable function inside it was called. DORMANT only covers the runs you have observed, even after those runs are merged. LiveCVE never claims more than that.
 
 **Demo result.** On a deliberately old Python web app, 142 critical or high CVEs dropped to 28 that were executed or loaded. Pillow, PyYAML and cryptography were installed but never imported, so all their CVEs landed in DORMANT. Full results: [docs/DEMO-REPORT.md](docs/DEMO-REPORT.md).
 
@@ -46,6 +46,7 @@ It works in three steps:
 - **Four outputs:** a ranked terminal table, JSON, SARIF 2.1.0 for GitHub code scanning, and a short Markdown report.
 - **Scanner choice.** Runs Trivy by default, or reads an existing Trivy or Grype JSON file.
 - **CI gate.** `--fail-on EXECUTED` or `--fail-on LOADED` exits with code 2 when a CVE reaches that level.
+- **Multi-run merge.** `livecve merge` combines JSON reports, or `--evidence-dir` accumulates evidence per image. The strongest tag wins, so a CVE stays EXECUTED or LOADED once any run observes it. DORMANT is reported as not observed in N runs totaling X seconds, not as unreachable.
 
 ## System Architecture
 
@@ -121,6 +122,7 @@ pytest -q
 | `livecve analyze --inventory ... --vulns ... --observation ...` | Rank CVEs offline from saved files |
 | `livecve inventory IMAGE` | Show which files each package in an image owns |
 | `livecve script` | Print the bpftrace program LiveCVE runs |
+| `livecve merge REPORT [REPORT ...]` | Combine evidence from several run reports, or from `--evidence-dir` |
 
 ### 1. Scan an image under a workload
 
@@ -201,7 +203,31 @@ livecve scan myapp:latest --workload './smoke-test.sh {cid}' --out out --fail-on
 # exit 2 if any CVE is EXECUTED; upload out/livecve.sarif with github/codeql-action/upload-sarif
 ```
 
-### 8. Other options
+Add `--evidence-dir evidence` if you want the gate to use evidence from earlier runs as well. See the next section.
+
+### 8. Merge evidence across runs
+
+A short watch window can miss a monthly job or a rare error handler. `livecve merge` combines several run reports for the same image. The strongest tag wins (EXECUTED, then LOADED, then DORMANT). `--fail-on` applies to the merged result, so a CI gate can use every run you have kept.
+
+```bash
+livecve merge examples/nginx/livecve.json examples/nginx-fallback/livecve.json \
+  --out examples/nginx-merged --fail-on LOADED
+```
+
+To accumulate evidence over time, pass `--evidence-dir`. Each new report is added to `<dir>/index.json`. Later invocations reuse anything already seen:
+
+```bash
+livecve scan myapp:latest --workload './smoke-test.sh {cid}' --out out \
+  --evidence-dir evidence --fail-on LOADED
+```
+
+`scan` and `analyze` accept the same flag. The printed report and the exit code use the merged tags. The current run is also saved as `out/run.json`.
+
+Reports for different image names or digests are refused unless you pass `--allow-mismatch`.
+
+On the two real nginx demo reports (eBPF and the `/proc` maps fallback), merge kept the 2 EXECUTED CVEs that only the eBPF run saw, and labeled 203 CVEs as not observed in 2 runs / 90 seconds. Output: [examples/nginx-merged](examples/nginx-merged).
+
+### 9. Other options
 
 ```bash
 livecve scan IMAGE --run-args "-e MODE=prod -p 8080:80"   # extra docker create flags
@@ -214,7 +240,7 @@ livecve script                                            # show the bpftrace pr
 
 Workload placeholders: `{cid}` (container id), `{name}` (container name), `{ip}` (bridge IP).
 
-### 9. Demo results
+### 10. Demo results
 
 Three old images, each watched for 45 seconds under real traffic on Kali Linux (unique CVEs):
 
@@ -229,7 +255,7 @@ Three old images, each watched for 45 seconds under real traffic on Kali Linux (
 
 The redis EXECUTED count is almost all from `gosu`, a Go helper that runs for a moment at startup. The demo report explains this and every other result: [docs/DEMO-REPORT.md](docs/DEMO-REPORT.md).
 
-### 10. One-shot demo script
+### 11. One-shot demo script
 
 Builds the tracer and demo images, then runs all four demo scans and the unit tests:
 
@@ -237,14 +263,14 @@ Builds the tracer and demo images, then runs all four demo scans and the unit te
 ./demo/run-demo.sh
 ```
 
-To run only some scans, name them: `./demo/run-demo.sh nginx redis`. Set `DEMO_COLOR=1` to keep terminal colors while still saving a plain log.
+To run only some scans, name them: `./demo/run-demo.sh nginx redis`. `./demo/run-demo.sh nginx-merged` rebuilds the merged nginx report from the saved JSON. Set `DEMO_COLOR=1` to keep terminal colors while still saving a plain log.
 
 Results land in `examples/`. Each run log has `[workload]` lines with the HTTP status counts or redis-benchmark rates, which prove the traffic reached the container. The HTTP clients run [demo/workloads/http-loop.sh](demo/workloads/http-loop.sh). Screen captures from the Kali VM are in `docs/assets/screenshots/`.
 
 ### Known limits
 
 - **File level, not function level.** LOADED means the library was mapped into memory. It does not show the vulnerable function was called.
-- **Watch window only.** DORMANT means unused during your workload. Code paths your workload did not exercise, such as a rare `dlopen`, can still load later.
+- **Watch window only.** DORMANT means unused during the runs you observed. Merge keeps evidence from every run you add, but a code path that never ran in any of those windows, such as a rare `dlopen`, can still load later.
 - **Packages without metadata.** Software built from source with no package record (for example the Python interpreter in the official `python` images) is invisible to Trivy and to LiveCVE.
 - **Whole-binary evidence for Go.** A Go binary that runs is EXECUTED for every CVE in its embedded standard library, even if the vulnerable Go package was never used.
 - **Privilege.** eBPF mode runs bpftrace in a privileged container. Use it only on hosts you own.

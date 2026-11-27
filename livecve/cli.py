@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shlex
 import subprocess
 import sys
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from . import __version__
 from .inventory import Inventory
@@ -43,6 +44,20 @@ def _exit_code(rows: List[Row], fail_on: Optional[str]) -> int:
     return 2 if any(r.tag in want for r in rows) else 0
 
 
+def _apply_evidence_dir(rows: List[Row], meta: Dict, args, run_path: Optional[str] = None) -> Tuple[List[Row], Dict]:
+    directory = getattr(args, "evidence_dir", None)
+    if not directory:
+        return rows, meta
+    from .merge import add_reports_to_store
+    from .report import render_json as _rj
+    doc = json.loads(_rj(rows, meta))
+    if run_path:
+        _write(run_path, json.dumps(doc, indent=2) + "\n")
+        doc["_source"] = os.path.abspath(run_path)
+    return add_reports_to_store(directory, [doc], image=meta.get("image"),
+                               allow_mismatch=getattr(args, "allow_mismatch", False))
+
+
 def cmd_scan(args) -> int:
     from .runtime import observe
 
@@ -67,9 +82,11 @@ def cmd_scan(args) -> int:
     print(f"[livecve] runtime: {obs.raw_events} events kept ({len(obs.execs)} execs, "
           f"{len(obs.opens)} opened paths, {len(obs.mmap_exec) or len(obs.maps)} executable mappings)\n")
     rows = map_cves(vulns, inv, obs)
+    from .merge import now_utc
     meta = {"image": args.image, "workload": args.label or args.workload, "duration": obs.watched or args.duration,
-            "mode": obs.mode, "notes": obs.notes}
+            "mode": obs.mode, "notes": obs.notes, "started_at": now_utc()}
     args.out = out
+    rows, meta = _apply_evidence_dir(rows, meta, args, run_path=os.path.join(out, "run.json") if getattr(args, "evidence_dir", None) else None)
     _emit(rows, meta, args)
     return _exit_code(rows, args.fail_on)
 
@@ -81,6 +98,8 @@ def cmd_analyze(args) -> int:
     rows = map_cves(vulns, inv, obs)
     meta = {"image": args.image or inv.image, "workload": args.label, "duration": obs.watched or None,
             "mode": obs.mode, "notes": obs.notes}
+    run_path = os.path.join(args.out, "run.json") if args.out and getattr(args, "evidence_dir", None) else None
+    rows, meta = _apply_evidence_dir(rows, meta, args, run_path=run_path)
     _emit(rows, meta, args)
     return _exit_code(rows, args.fail_on)
 
@@ -103,6 +122,28 @@ def cmd_script(args) -> int:
     return 0
 
 
+def cmd_merge(args) -> int:
+    from .merge import ImageMismatch, add_reports_to_store, load_report, merge_docs
+
+    paths = list(args.reports or [])
+    docs = [load_report(p) for p in paths]
+    if args.evidence_dir:
+        rows, meta = add_reports_to_store(args.evidence_dir, docs, image=args.image,
+                                         allow_mismatch=args.allow_mismatch)
+    else:
+        if not docs:
+            raise ValueError("pass one or more livecve.json reports, or --evidence-dir")
+        if args.image:
+            named = args.image
+            for d in docs:
+                d.setdefault("image", named)
+        rows, meta = merge_docs(docs, allow_mismatch=args.allow_mismatch)
+    if args.label:
+        meta["workload"] = args.label
+    _emit(rows, meta, args)
+    return _exit_code(rows, args.fail_on)
+
+
 def _common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--out", help="directory for report.txt, livecve.json, livecve.sarif, report.md")
     p.add_argument("--top", type=int, default=25, help="rows in the terminal table (default 25)")
@@ -110,6 +151,7 @@ def _common(p: argparse.ArgumentParser) -> None:
                    help="exit 2 if any CVE is tagged at this level or stronger")
     p.add_argument("--no-color", action="store_true")
     p.add_argument("--label", help="workload description to print in reports")
+    p.add_argument("--evidence-dir", help="accumulate observed evidence per image across runs")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -147,6 +189,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     t = sub.add_parser("script", help="print the bpftrace program LiveCVE runs")
     t.set_defaults(func=cmd_script)
+
+    m = sub.add_parser("merge", help="combine evidence from several run reports or an evidence store")
+    m.add_argument("reports", nargs="*", help="livecve.json reports from earlier runs")
+    m.add_argument("--image", help="image name (required when only --evidence-dir is given and the store has more than one image)")
+    m.add_argument("--allow-mismatch", action="store_true",
+                   help="merge even if image names or digests differ")
+    _common(m)
+    m.set_defaults(func=cmd_merge)
     return ap
 
 

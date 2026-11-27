@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # LiveCVE demo: three deliberately old images, each under a real workload, traced with eBPF.
 # A fourth run repeats nginx with the /proc maps fallback for comparison.
+# After those scans, the two nginx reports are merged with livecve merge.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -18,6 +19,16 @@ mkdir -p "$EX"
 
 echo "=== LiveCVE version ==="
 $LC --version
+
+# Optional arguments pick runs: ./demo/run-demo.sh nginx redis
+# ./demo/run-demo.sh nginx-merged rebuilds the merged report from saved JSON only.
+ONLY=("$@")
+if [[ ${#ONLY[@]} -eq 1 && "${ONLY[0]}" == "nginx-merged" ]]; then
+  echo "=== nginx-merged: combine eBPF and fallback reports ==="
+  $LC merge "$EX/nginx/livecve.json" "$EX/nginx-fallback/livecve.json" \
+    --out "$EX/nginx-merged" --no-color --top 15 | tee "$EX/nginx-merged-run.txt"
+  exit 0
+fi
 
 echo "=== Images ==="
 docker build -q -t livecve-tracer:local demo/tracer
@@ -49,11 +60,17 @@ run() {  # name image mode workload label
 
 # Optional arguments pick runs: ./demo/run-demo.sh nginx redis
 want() { [[ ${#ONLY[@]} -eq 0 ]] || [[ " ${ONLY[*]} " == *" $1 "* ]]; }
-ONLY=("$@")
+
 want nginx          && run nginx          nginx:1.21.0           ebpf     "$HTTP_NGINX"  "busybox wget: 200 x GET / and 200 x GET /missing"
 want redis          && run redis          redis:6.2.0            ebpf     "$REDIS_BENCH" "redis-benchmark: 5000 x SET, GET, INCR, LPUSH, LPOP"
 want pyapp          && run pyapp          livecve-demo-pyapp:old ebpf     "$HTTP_PYAPP"  "busybox wget: 100 x GET /health and 100 x GET /parse"
 want nginx-fallback && run nginx-fallback nginx:1.21.0           procmaps "$HTTP_NGINX"  "busybox wget: 200 x GET / and 200 x GET /missing"
+
+if [[ ${#ONLY[@]} -eq 0 && -f "$EX/nginx/livecve.json" && -f "$EX/nginx-fallback/livecve.json" ]]; then
+  echo "=== nginx-merged: combine eBPF and fallback reports ==="
+  $LC merge "$EX/nginx/livecve.json" "$EX/nginx-fallback/livecve.json" \
+    --out "$EX/nginx-merged" --no-color --top 15 | tee "$EX/nginx-merged-run.txt"
+fi
 
 if [[ ${#ONLY[@]} -gt 0 ]]; then exit 0; fi
 

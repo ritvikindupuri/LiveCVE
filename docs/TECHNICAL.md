@@ -20,7 +20,8 @@ This document explains how LiveCVE collects evidence, how it decides each tag, a
 | `livecve/runtime.py` | Starts the tracer, the target and the workload, and enforces the watch window |
 | `livecve/mapper.py` | Joins CVEs, files and evidence, and assigns tags |
 | `livecve/report.py` | Text, JSON, SARIF 2.1.0 and Markdown output |
-| `livecve/cli.py` | `scan`, `analyze`, `inventory`, `script` |
+| `livecve/merge.py` | Combines tags and evidence from several run reports or an evidence store |
+| `livecve/cli.py` | `scan`, `analyze`, `inventory`, `script`, `merge` |
 
 ## 3. Inventory
 
@@ -118,12 +119,26 @@ Relative paths in `openat` (opened against a directory handle) cannot be resolve
 | `report.md` | Summary table and the top 15 rows |
 | `observation.json` | Collector mode, cgroup id, watched seconds, programs, opens, executable mappings |
 
-`--fail-on EXECUTED` exits 2 if any CVE is EXECUTED. `--fail-on LOADED` exits 2 if any is EXECUTED or LOADED.
+`--fail-on EXECUTED` exits 2 if any CVE is EXECUTED. `--fail-on LOADED` exits 2 if any is EXECUTED or LOADED. The same flag on `livecve merge` (and on `scan` or `analyze` with `--evidence-dir`) uses the merged tags.
 
-## 7. Limits
+## 7. Multi-run merge
+
+`livecve merge` reads two or more `livecve.json` reports, or a store created with `--evidence-dir`.
+
+**Tag rule.** For each (CVE, package, version, kind) the strongest tag across the reports wins: EXECUTED, then LOADED, then DORMANT, then UNMAPPED. Evidence paths are unioned, up to 5. `runs_seen` counts how many runs tagged the finding EXECUTED or LOADED. `last_seen` is the latest `started_at` among those runs, when the reports include a timestamp. New `scan` reports write `started_at` in UTC.
+
+**Image check.** Reports must share the same image name. If more than one report includes a digest, the digests must match too. `--allow-mismatch` overrides both checks and records a warning in `notes`.
+
+**Store.** `--evidence-dir DIR` writes `DIR/index.json`, keyed by image name. Adding the same report twice (same fingerprint of image, duration, mode, workload, `started_at`, and finding tags) is ignored. `livecve merge --evidence-dir DIR --image IMAGE` reprints the stored merge with no new files. `scan` and `analyze` accept the same flag: they add the current run to the store, write it as `run.json` under `--out`, and apply `--fail-on` to the merged tags.
+
+**Honest wording.** Merged reports state the number of runs and the total watched time. DORMANT is phrased as "not observed in N runs / X seconds," not as unreachable.
+
+The checked-in example at [examples/nginx-merged](../examples/nginx-merged) was produced from the two real nginx demo reports (eBPF and the `/proc` maps fallback). It is the same image and the same workload, with different collectors. Merge kept the 2 EXECUTED CVEs that only eBPF saw.
+
+## 8. Limits
 
 - **File level, not function level.** A loaded library may never run its vulnerable function. LOADED is a priority signal, not proof of exploitability.
-- **Watch window.** DORMANT covers only the code paths the workload exercised during the window.
+- **Watch window.** DORMANT covers only the code paths exercised in the runs you kept. Merge reduces missed paths by combining windows. It does not prove a DORMANT CVE is unreachable.
 - **Go and Rust binaries.** The whole binary is one file, so every embedded module CVE shares one tag.
 - **Missing metadata.** Files with no package record, such as software built from source, cannot be attributed. Trivy usually cannot see those CVEs either.
 - **Scanner accuracy.** LiveCVE inherits Trivy or Grype false positives and false negatives.
@@ -131,9 +146,9 @@ Relative paths in `openat` (opened against a directory handle) cannot be resolve
 - **Privilege.** eBPF mode needs a privileged container and kernel BTF. Use it only on hosts you control.
 - **Kernel interfaces.** Tested on kernel 7.1.5. `security_mmap_file` is a kprobe on an internal kernel function and could change in future kernels. If it stops attaching, bpftrace fails to start and LiveCVE reports the error; `--mode procmaps` still works.
 
-## 8. Testing
+## 9. Testing
 
-`pytest -q` runs 22 unit tests with no Docker:
+`pytest -q` runs 37 unit tests with no Docker:
 
 - Path normalization, symlink resolution, and loop safety.
 - Inventory from a synthetic image tar: dpkg, apk, Python `RECORD`, hard links, gzip round trip.
@@ -141,8 +156,9 @@ Relative paths in `openat` (opened against a directory handle) cannot be resolve
 - bpftrace and sampler parsing, including cgroup filtering.
 - Tag rules: EXECUTED, interpreter EXECUTED, LOADED through symlinks, opened but not mapped stays DORMANT, UNMAPPED, and fallback mode.
 - Ranking, unique CVE counting, all four output formats, and the `--fail-on` exit code.
+- Merge: strongest tag wins, evidence union, `runs_seen` and total watched time, image and digest mismatch checks, `--allow-mismatch`, fingerprint dedup, `--evidence-dir` accumulation, and `--fail-on` on the merged result (including `analyze --evidence-dir`).
 
-## 9. Reproducing the demo
+## 10. Reproducing the demo
 
 ```bash
 ./demo/run-demo.sh              # all four scans, then the unit tests

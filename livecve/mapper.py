@@ -13,7 +13,7 @@ from __future__ import annotations
 import posixpath
 import re
 from dataclasses import asdict, dataclass, field
-from typing import Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set
 
 from .inventory import Inventory
 from .paths import norm, resolve
@@ -40,9 +40,16 @@ class Row:
     tag: str
     evidence: List[str] = field(default_factory=list)
     url: str = ""
+    runs_seen: Optional[int] = None
+    last_seen: Optional[str] = None
 
     def to_dict(self) -> Dict:
-        return asdict(self)
+        d: Dict[str, Any] = asdict(self)
+        if d.get("runs_seen") is None:
+            d.pop("runs_seen", None)
+        if d.get("last_seen") is None:
+            d.pop("last_seen", None)
+        return d
 
 
 class Evidence:

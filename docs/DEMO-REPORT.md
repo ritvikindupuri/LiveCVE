@@ -1,6 +1,6 @@
 # LiveCVE Demo Report
 
-**Date:** November 26, 2026
+**Date:** November 26, 2026 (scans); November 27, 2026 (nginx report merge)
 **Host:** Kali Linux 2026.3 VM, kernel 7.1.5, Docker 28.5.2, cgroup v2
 **Tools:** LiveCVE 0.1.0, Trivy (Kali package), bpftrace 0.23.2
 
@@ -136,7 +136,33 @@ Every figure below is a real screen capture of the Kali VM desktop, taken while 
 - **Missed both EXECUTED packages:** the entrypoint's `dpkg-query` and `touch` finished before the first sample. The only program seen was `/usr/sbin/nginx`, which has no package CVEs in this scan.
 - **Net effect:** `CVE-2022-1664` (critical) dropped from EXECUTED to DORMANT. This is why eBPF is the default.
 
-## 5. Takeaways
+## 5. Multi-run merge
+
+Each scan still covers one watch window, so a monthly job or a rare error handler can be marked DORMANT if it did not run. `livecve merge` combines reports for the same image and keeps the strongest tag any run assigned.
+
+This section uses the two real nginx reports already in this demo: the eBPF run and the `/proc` maps fallback. They are the same image and the same HTTP workload, with different collectors. That is not a test of two different jobs. It is a fair test of the merge rule: keep whatever any run observed.
+
+```bash
+livecve merge examples/nginx/livecve.json examples/nginx-fallback/livecve.json \
+  --out examples/nginx-merged
+```
+
+| Source | Collector | Watched | EXECUTED | LOADED | DORMANT |
+| --- | --- | --- | ---: | ---: | ---: |
+| eBPF only | eBPF | 45s | 2 | 47 | 203 |
+| fallback only | `/proc` maps | 45s | 0 | 47 | 205 |
+| merged | both | 90s total | 2 | 47 | 203 |
+
+- The 2 EXECUTED CVEs (`CVE-2022-1664` in `dpkg`, and `CVE-2016-2781` in `coreutils`) were seen in 1 of 2 runs, the eBPF run, and stayed EXECUTED.
+- The 47 LOADED CVEs were seen in both runs.
+- The 203 DORMANT CVEs are labeled "not observed in 2 runs / 90 seconds."
+- Critical or high stays 105 total, 24 executed or loaded, the same as the eBPF run alone.
+
+The fallback run alone would have dropped the critical dpkg CVE to DORMANT. After the merge it stays EXECUTED, which is the point of keeping evidence across runs. This demo does not itself exercise a monthly job or a rare error handler. Those would need their own runs added to the same store.
+
+Raw output: [examples/nginx-merged](../examples/nginx-merged).
+
+## 6. Takeaways
 
 - **Most scanner findings never ran.** Across the three eBPF runs, 547 of 929 CVEs (59%) were DORMANT.
 - **Critical and high noise drops sharply when the app is narrow.** The Python app went from 142 critical or high CVEs to 28 executed or loaded. nginx went from 105 to 24.
@@ -144,18 +170,19 @@ Every figure below is a real screen capture of the Kali VM desktop, taken while 
 - **Startup scripts count.** nginx's top finding came from a helper that runs only at startup. A scanner cannot show that; a runtime trace can.
 - **EXECUTED needs context for Go binaries.** The redis image shows how one short-lived helper can dominate the list.
 - **eBPF beats sampling for short-lived processes.** The fallback agreed on libraries but missed both startup executions.
+- **Merge keeps evidence that a later run misses.** Combining the nginx eBPF and fallback reports left the 2 EXECUTED CVEs in place, even though the fallback run did not see them.
 
-## 6. Limits
+## 7. Limits
 
 - **File level, not function level.** LOADED means the library was in memory. It does not mean the vulnerable function was called. `libc6` is LOADED in every run because almost every program uses it.
-- **Watch window only.** DORMANT means unused during these 45 seconds and these workloads. Other requests, cron jobs or rare error paths could load more code.
+- **Watch window only.** DORMANT means unused during these runs and these workloads. Other requests, cron jobs or rare error paths could still load more code. Merge records what any of the kept runs observed. It does not prove the remaining DORMANT CVEs are unreachable.
 - **Whole-binary Go evidence.** All 149 `gosu` CVEs are tagged EXECUTED because the binary ran, not because the vulnerable Go packages were used.
 - **No package record, no claim.** The Python interpreter and `redis-server` are built from source and have no package record, so neither Trivy nor LiveCVE lists CVEs for them. The `nginx` package comes from nginx.org, and Trivy reported no CVEs for it.
 - **Scanner accuracy carries through.** LiveCVE re-ranks Trivy's list; it does not verify that each CVE applies.
 - **Lab host.** Results come from one Kali VM. The tracer ran as a privileged container.
 
-## 7. Conclusion
+## 8. Conclusion
 
-LiveCVE turned three long scanner reports into short, evidence-backed fix lists. On every image, most CVEs were DORMANT, and the ones that were EXECUTED or LOADED came with the exact file that proved it. The Python app shows the clearest win: the packages it never imports carried 81 CVEs, and LiveCVE separated them without reading any source code. The limits are stated plainly: this is library-level evidence for one watch window. It tells you what to fix first, not what is safe to ignore forever.
+LiveCVE turned three long scanner reports into short, evidence-backed fix lists. On every image, most CVEs were DORMANT, and the ones that were EXECUTED or LOADED came with the exact file that proved it. The Python app shows the clearest win: the packages it never imports carried 81 CVEs, and LiveCVE separated them without reading any source code. Merging the two nginx reports kept the 2 EXECUTED CVEs that only eBPF saw, and labeled the rest as not observed in 2 runs / 90 seconds. The limits are stated plainly: this is library-level evidence, and DORMANT still means not observed, not safe to ignore. It tells you what to fix first, not what is safe to ignore forever.
 
-**Reproduce:** `./demo/run-demo.sh` on a Linux host with Docker, Trivy and kernel BTF. Raw outputs for every run are in [examples/](../examples).
+**Reproduce:** `./demo/run-demo.sh` on a Linux host with Docker, Trivy and kernel BTF. Raw outputs for every run, and the merged nginx report, are in [examples/](../examples).
