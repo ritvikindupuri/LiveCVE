@@ -277,7 +277,7 @@ Results land in `examples/`. Each run log has `[workload]` lines with the HTTP s
 
 ## Technical Documentation Link
 
-Design, the bpftrace program, matching rules, and limits in depth: [docs/TECHNICAL.md](docs/TECHNICAL.md).
+Design, the bpftrace program, matching rules, and limits in depth: [docs/LiveCVE_Technical_Documentation.pdf](docs/LiveCVE_Technical_Documentation.pdf).
 
 Demo method and results: [docs/DEMO-REPORT.md](docs/DEMO-REPORT.md).
 
